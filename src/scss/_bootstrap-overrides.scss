@@ -1,0 +1,180 @@
+// =============================================================
+// University of Sheffield Design System — Bootstrap Overrides
+//
+// Maps UoS design tokens to Bootstrap Sass variables.
+// This file is imported BEFORE Bootstrap so our values take
+// precedence over Bootstrap's !default declarations.
+//
+// Do NOT add !default to variables here — they must override.
+// =============================================================
+
+// ── Colour system ─────────────────────────────────────────────
+// Brand Violet is the primary brand colour for navbar, links,
+// focus rings, and most interactive elements.
+// Electric Violet (#7000FF) is the CTA button colour — set via
+// CSS custom property override in main.scss, not here.
+
+$primary:   $uos-brand-violet;   // #440099 — navbar, links, focus, outline buttons
+$secondary: $uos-dark-violet;    // #24125E — secondary buttons, dark accents
+$success:   $uos-success;        // #005750 — confirmation, valid states
+$info:      $uos-info;           // #005A8F — informational callouts
+$warning:   $uos-warning;        // #92400E — caution callouts
+$danger:    $uos-danger;         // #E7004C — errors, destructive actions
+$light:     $uos-pale-violet;    // #C6BBFF — light accent backgrounds
+$dark:      $uos-midnight-black; // #131E29 — dark backgrounds, footers
+
+// ── Body ──────────────────────────────────────────────────────
+// Wave white reduces eye strain on digital screens vs pure white.
+$body-color:            $uos-midnight-black; // #131E29 — body text
+$body-bg:               $uos-wave-white;     // #F8F8F9 — page background
+$body-secondary-color:  $uos-grey-700;       // #555555 — secondary text
+$body-tertiary-color:   $uos-grey-500;       // #9B9B9B — placeholder / muted
+$body-tertiary-bg:      $uos-grey-100;       // #F5F5F5 — subtle background
+
+// ── Links ─────────────────────────────────────────────────────
+// Brand Violet on wave white: 8.5:1 (AAA)
+$link-color:          $uos-brand-violet;
+$link-hover-color:    $uos-dark-violet;
+$link-decoration:     underline;
+
+// ── Typography ────────────────────────────────────────────────
+$font-family-sans-serif: $uos-font-family-sans;
+$font-family-monospace:  $uos-font-family-mono;
+$headings-font-family:   $uos-font-family-serif;
+$headings-font-weight:   700;
+$headings-line-height:   1.2;
+$headings-color:         $uos-midnight-black;
+$headings-margin-bottom: 0.5rem;
+
+$font-size-base:    1rem;
+$font-size-sm:      0.875rem;
+$font-size-lg:      1.125rem;
+$line-height-base:  1.6;
+
+$font-weight-lighter:  300;
+$font-weight-light:    300;
+$font-weight-normal:   400;
+$font-weight-semibold: 600;
+$font-weight-bold:     700;
+$font-weight-bolder:   700;
+
+// ── Heading scale ─────────────────────────────────────────────
+$h1-font-size: 2.5rem;
+$h2-font-size: 2rem;
+$h3-font-size: 1.75rem;
+$h4-font-size: 1.5rem;
+$h5-font-size: 1.25rem;
+$h6-font-size: 1rem;
+
+$display-font-family: $uos-font-family-serif;
+$display-font-weight: 700;
+$display-line-height: 1.1;
+
+$lead-font-size:   1.125rem;
+$lead-font-weight: 400;
+$small-font-size:  0.875em;
+
+$enable-rfs: true;
+
+// ── Spacing ──────────────────────────────────────────────────
+$spacer: 1rem;
+
+// ── Borders ──────────────────────────────────────────────────
+$border-color:                $uos-grey-200;
+$border-color-translucent:    rgba($uos-midnight-black, 0.1);
+$border-radius:               0.25rem;
+$border-radius-sm:            0.2rem;
+$border-radius-lg:            0.5rem;
+$border-radius-xl:            0.75rem;
+$border-radius-2xl:           1rem;
+$border-radius-pill:          50rem;
+
+// ── Focus ring ────────────────────────────────────────────────
+$focus-ring-width:   3px;
+$focus-ring-opacity: 0.35;
+$focus-ring-color:   rgba($uos-brand-violet, $focus-ring-opacity);
+
+// ── Buttons ──────────────────────────────────────────────────
+// Note: .btn-primary is further customised in main.scss to use
+// Electric Violet (#7000FF) per UoS digital brand guidelines.
+$btn-border-radius:    $border-radius;
+$btn-border-radius-sm: $border-radius-sm;
+$btn-border-radius-lg: $border-radius-lg;
+$btn-font-weight:      600;
+$btn-padding-y:        0.5rem;
+$btn-padding-x:        1.25rem;
+$btn-padding-y-lg:     0.75rem;
+$btn-padding-x-lg:     1.5rem;
+
+// ── Forms ────────────────────────────────────────────────────
+$input-border-color:        $uos-grey-300;
+$input-focus-border-color:  $uos-brand-violet;
+$input-focus-box-shadow:    0 0 0 3px rgba($uos-brand-violet, 0.25);
+$input-placeholder-color:   $uos-grey-500;
+$input-bg:                  $uos-white;
+
+$form-check-input-checked-bg-color:     $uos-electric-violet;
+$form-check-input-checked-border-color: $uos-electric-violet;
+$form-check-input-focus-border:         $uos-brand-violet;
+$form-check-input-focus-box-shadow:     0 0 0 3px rgba($uos-brand-violet, 0.25);
+
+// ── Cards ────────────────────────────────────────────────────
+$card-bg:             $uos-white;  // Cards are white against wave-white body
+$card-border-color:   $uos-grey-200;
+$card-border-radius:  $border-radius-lg;
+$card-cap-bg:         $uos-grey-100;
+$card-cap-padding-y:  0.75rem;
+$card-cap-padding-x:  1.25rem;
+
+// ── Navbar ───────────────────────────────────────────────────
+$navbar-dark-color:        rgba(255, 255, 255, 0.85);
+$navbar-dark-hover-color:  rgba(255, 255, 255, 1);
+$navbar-dark-active-color: rgba(255, 255, 255, 1);
+$navbar-dark-brand-color:  rgba(255, 255, 255, 1);
+$navbar-padding-y:         1rem;
+
+// ── Badges ───────────────────────────────────────────────────
+$badge-border-radius: $border-radius-sm;
+$badge-font-weight:   600;
+$badge-font-size:     0.75em;
+
+// ── Tables ───────────────────────────────────────────────────
+$table-border-color:      $uos-grey-200;
+$table-striped-bg-factor: 0.035;
+$table-hover-bg-factor:   0.06;
+
+// ── Alerts ───────────────────────────────────────────────────
+$alert-border-radius: $border-radius-lg;
+$alert-padding-y:     1rem;
+$alert-padding-x:     1.25rem;
+
+// ── Code ─────────────────────────────────────────────────────
+$code-color:     $uos-electric-violet;
+$code-font-size: 0.9em;
+
+// ── HR ───────────────────────────────────────────────────────
+$hr-color:   $uos-grey-200;
+$hr-opacity: 1;
+
+// ── Accordion ────────────────────────────────────────────────
+$accordion-border-color:            $uos-grey-200;
+$accordion-button-active-bg:        lighten($uos-pale-violet, 8%);
+$accordion-button-active-color:     $uos-dark-violet;
+$accordion-button-focus-box-shadow: 0 0 0 3px rgba($uos-brand-violet, 0.25);
+$accordion-icon-active-color:       $uos-dark-violet;
+
+// ── Pagination ───────────────────────────────────────────────
+$pagination-color:               $uos-brand-violet;
+$pagination-active-bg:           $uos-brand-violet;
+$pagination-active-border-color: $uos-brand-violet;
+$pagination-hover-color:         $uos-dark-violet;
+$pagination-focus-color:         $uos-dark-violet;
+$pagination-focus-box-shadow:    $input-focus-box-shadow;
+
+// ── Breadcrumb ───────────────────────────────────────────────
+$breadcrumb-divider-color:  $uos-grey-500;
+$breadcrumb-active-color:   $uos-grey-700;
+
+// ── Tooltips / Popovers ───────────────────────────────────────
+$tooltip-bg:           $uos-midnight-black;
+$popover-border-color: $uos-grey-200;

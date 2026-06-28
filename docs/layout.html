@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layout — UoS Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../dist/v1.0.0/app.min.css">
+  <style>
+    .docs-sidebar { position: sticky; top: 1.5rem; }
+    .docs-nav .nav-link { color: #555; padding: .3rem .75rem; font-size: .9rem; }
+    .docs-nav .nav-link:hover, .docs-nav .nav-link.active { color: #440099; }
+    .docs-nav .nav-heading { font-size: .75rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .08em; color: #9b9b9b; padding: .5rem .75rem 0; }
+    pre { background: #f5f5f5; border: 1px solid #e8e8e8; border-radius: .25rem;
+      padding: 1rem; font-size: .875rem; overflow-x: auto; }
+    .section-anchor { padding-top: 4.5rem; margin-top: -3rem; }
+    .example-box { border: 1px solid #e8e8e8; border-radius: .5rem; padding: 1.5rem; background: #fff; }
+    /* Grid demo */
+    .grid-demo .col, .grid-demo [class^="col"] {
+      background: rgba(68,0,153,.08); border: 1px solid rgba(68,0,153,.2);
+      border-radius: .25rem; padding: .5rem; font-size: .8rem; text-align: center; }
+    /* Spacing demo */
+    .spacing-demo { background: rgba(68,0,153,.06); border: 1px solid rgba(68,0,153,.15); display: inline-block; }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">UoS Design System</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Getting Started</a></li>
+          <li class="nav-item"><a class="nav-link" href="colors.html">Colours</a></li>
+          <li class="nav-item"><a class="nav-link" href="typography.html">Typography</a></li>
+          <li class="nav-item"><a class="nav-link" href="components.html">Components</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="layout.html">Layout</a></li>
+          <li class="nav-item"><a class="nav-link" href="accessibility.html">Accessibility</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid">
+    <div class="row">
+      <nav class="col-lg-2 d-none d-lg-block border-end py-4 docs-sidebar" aria-label="Page sections">
+        <ul class="nav flex-column docs-nav">
+          <li class="docs-nav-heading">On this page</li>
+          <li><a class="nav-link" href="#containers">Containers</a></li>
+          <li><a class="nav-link" href="#grid">Grid system</a></li>
+          <li><a class="nav-link" href="#breakpoints">Breakpoints</a></li>
+          <li><a class="nav-link" href="#spacing">Spacing utilities</a></li>
+          <li><a class="nav-link" href="#flexbox">Flexbox utilities</a></li>
+          <li><a class="nav-link" href="#display">Display utilities</a></li>
+        </ul>
+      </nav>
+
+      <main id="main-content" class="col-lg-8 py-5 px-4 px-lg-5">
+
+        <h1 class="mb-2">Layout &amp; Grid</h1>
+        <p class="lead mb-5">Bootstrap&rsquo;s 12-column responsive grid is the approved layout system. Use containers, rows, and cols for consistent page structure.</p>
+
+        <!-- Containers -->
+        <section class="section-anchor" id="containers">
+          <h2>Containers</h2>
+          <p>Containers provide a centred, max-width wrapper for page content.</p>
+          <table class="table table-bordered">
+            <thead class="table-light">
+              <tr>
+                <th>Class</th>
+                <th>Behaviour</th>
+                <th>Recommended use</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>.container</code></td>
+                <td>Fixed max-width at each breakpoint (1320px at XL)</td>
+                <td>Standard page content — most apps</td>
+              </tr>
+              <tr>
+                <td><code>.container-fluid</code></td>
+                <td>100% width at all breakpoints</td>
+                <td>Dashboards, full-bleed layouts</td>
+              </tr>
+              <tr>
+                <td><code>.container-md</code></td>
+                <td>Fluid until md, then fixed</td>
+                <td>Narrow content forms, reading views</td>
+              </tr>
+              <tr>
+                <td><code>.container-lg</code></td>
+                <td>Fluid until lg, then fixed</td>
+                <td>Medium-width layouts</td>
+              </tr>
+            </tbody>
+          </table>
+          <pre><code>&lt;div class="container"&gt;
+  &lt;!-- standard centred content --&gt;
+&lt;/div&gt;</code></pre>
+        </section>
+
+        <!-- Grid -->
+        <section class="section-anchor mt-5" id="grid">
+          <h2>Grid system</h2>
+          <p>The 12-column grid uses <code>.row</code> and <code>.col-*</code> classes. Columns can be sized per breakpoint.</p>
+
+          <h4 class="mt-4">Equal-width columns</h4>
+          <div class="example-box mb-3">
+            <div class="row g-2 grid-demo">
+              <div class="col">col</div>
+              <div class="col">col</div>
+              <div class="col">col</div>
+            </div>
+          </div>
+          <pre><code>&lt;div class="row"&gt;
+  &lt;div class="col"&gt;One&lt;/div&gt;
+  &lt;div class="col"&gt;Two&lt;/div&gt;
+  &lt;div class="col"&gt;Three&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+          <h4 class="mt-4">Fixed-width columns</h4>
+          <div class="example-box mb-3">
+            <div class="row g-2 grid-demo">
+              <div class="col-4">col-4</div>
+              <div class="col-8">col-8</div>
+            </div>
+            <div class="row g-2 grid-demo mt-2">
+              <div class="col-3">col-3</div>
+              <div class="col-6">col-6</div>
+              <div class="col-3">col-3</div>
+            </div>
+          </div>
+
+          <h4 class="mt-4">Responsive columns</h4>
+          <p>Columns stack on small screens and become side-by-side at the specified breakpoint.</p>
+          <div class="example-box mb-3">
+            <div class="row g-2 grid-demo">
+              <div class="col-12 col-md-4">col-12 col-md-4</div>
+              <div class="col-12 col-md-4">col-12 col-md-4</div>
+              <div class="col-12 col-md-4">col-12 col-md-4</div>
+            </div>
+          </div>
+          <pre><code>&lt;div class="row"&gt;
+  &lt;div class="col-12 col-md-4"&gt;...&lt;/div&gt;
+  &lt;div class="col-12 col-md-4"&gt;...&lt;/div&gt;
+  &lt;div class="col-12 col-md-4"&gt;...&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+          <h4 class="mt-4">Common layout: sidebar + main content</h4>
+          <div class="example-box mb-3">
+            <div class="row g-2 grid-demo">
+              <div class="col-12 col-lg-3">Sidebar (col-lg-3)</div>
+              <div class="col-12 col-lg-9">Main content (col-lg-9)</div>
+            </div>
+          </div>
+          <pre><code>&lt;div class="row"&gt;
+  &lt;aside class="col-12 col-lg-3"&gt;
+    &lt;!-- Sidebar --&gt;
+  &lt;/aside&gt;
+  &lt;main class="col-12 col-lg-9"&gt;
+    &lt;!-- Content --&gt;
+  &lt;/main&gt;
+&lt;/div&gt;</code></pre>
+
+          <h4 class="mt-4">Gutters</h4>
+          <p>Use <code>.g-*</code>, <code>.gx-*</code>, and <code>.gy-*</code> on the <code>.row</code> to control column gaps.</p>
+          <div class="example-box mb-3">
+            <div class="row g-4 grid-demo">
+              <div class="col-4">g-4</div>
+              <div class="col-4">g-4</div>
+              <div class="col-4">g-4</div>
+            </div>
+          </div>
+          <pre><code>&lt;div class="row g-3"&gt;  &lt;!-- 1rem gutter --&gt;
+&lt;div class="row g-4"&gt;  &lt;!-- 1.5rem gutter --&gt;
+&lt;div class="row gx-4 gy-2"&gt;  &lt;!-- horizontal 1.5rem, vertical 0.5rem --&gt;</code></pre>
+        </section>
+
+        <!-- Breakpoints -->
+        <section class="section-anchor mt-5" id="breakpoints">
+          <h2>Breakpoints</h2>
+          <table class="table table-bordered">
+            <thead class="table-light">
+              <tr>
+                <th>Breakpoint</th>
+                <th>Infix</th>
+                <th>Min width</th>
+                <th>Container max width</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Extra small</td><td><em>none</em></td><td>&lt;576px</td><td>100%</td></tr>
+              <tr><td>Small</td><td><code>sm</code></td><td>≥576px</td><td>540px</td></tr>
+              <tr><td>Medium</td><td><code>md</code></td><td>≥768px</td><td>720px</td></tr>
+              <tr><td>Large</td><td><code>lg</code></td><td>≥992px</td><td>960px</td></tr>
+              <tr><td>Extra large</td><td><code>xl</code></td><td>≥1200px</td><td>1140px</td></tr>
+              <tr><td>XXL</td><td><code>xxl</code></td><td>≥1400px</td><td>1320px</td></tr>
+            </tbody>
+          </table>
+          <p>Most internal apps work well with <code>md</code> and <code>lg</code> breakpoints. You rarely need to use all six.</p>
+        </section>
+
+        <!-- Spacing -->
+        <section class="section-anchor mt-5" id="spacing">
+          <h2>Spacing utilities</h2>
+          <p>Bootstrap&rsquo;s spacing scale is based on a 1rem spacer. The scale runs from 0 to 5.</p>
+          <table class="table table-bordered">
+            <thead class="table-light">
+              <tr><th>Class suffix</th><th>Value</th><th>Pixels (at 16px base)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>-0</code></td><td>0</td><td>0px</td></tr>
+              <tr><td><code>-1</code></td><td>0.25rem</td><td>4px</td></tr>
+              <tr><td><code>-2</code></td><td>0.5rem</td><td>8px</td></tr>
+              <tr><td><code>-3</code></td><td>1rem</td><td>16px</td></tr>
+              <tr><td><code>-4</code></td><td>1.5rem</td><td>24px</td></tr>
+              <tr><td><code>-5</code></td><td>3rem</td><td>48px</td></tr>
+              <tr><td><code>-auto</code></td><td>auto</td><td>auto (for centering)</td></tr>
+            </tbody>
+          </table>
+
+          <h4 class="mt-4">Prefixes</h4>
+          <table class="table table-bordered table-sm">
+            <thead class="table-light">
+              <tr><th>Prefix</th><th>Property</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>m-</code></td><td>margin (all sides)</td></tr>
+              <tr><td><code>mt-</code>, <code>mb-</code></td><td>margin-top, margin-bottom</td></tr>
+              <tr><td><code>ms-</code>, <code>me-</code></td><td>margin-start (left), margin-end (right)</td></tr>
+              <tr><td><code>mx-</code>, <code>my-</code></td><td>margin horizontal, margin vertical</td></tr>
+              <tr><td><code>p-</code>, <code>pt-</code>…</td><td>padding (same pattern)</td></tr>
+              <tr><td><code>gap-</code></td><td>gap (for flex/grid containers)</td></tr>
+            </tbody>
+          </table>
+
+          <pre><code>&lt;div class="mt-4 mb-3"&gt;...&lt;/div&gt;       &lt;!-- top 1.5rem, bottom 1rem --&gt;
+&lt;div class="py-5 px-4"&gt;...&lt;/div&gt;      &lt;!-- vertical 3rem, horizontal 1.5rem --&gt;
+&lt;div class="d-flex gap-3"&gt;...&lt;/div&gt;  &lt;!-- flex gap 1rem --&gt;</code></pre>
+
+          <h4 class="mt-4">Responsive spacing</h4>
+          <p>All spacing utilities accept breakpoint infixes:</p>
+          <pre><code>&lt;div class="py-3 py-md-5"&gt;
+  &lt;!-- 1rem vertical padding on mobile, 3rem on md+ --&gt;
+&lt;/div&gt;</code></pre>
+        </section>
+
+        <!-- Flexbox -->
+        <section class="section-anchor mt-5" id="flexbox">
+          <h2>Flexbox utilities</h2>
+          <table class="table table-bordered">
+            <thead class="table-light">
+              <tr><th>Class</th><th>Effect</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>.d-flex</code></td><td><code>display: flex</code></td></tr>
+              <tr><td><code>.flex-row</code> / <code>.flex-column</code></td><td>Flex direction</td></tr>
+              <tr><td><code>.flex-wrap</code> / <code>.flex-nowrap</code></td><td>Wrapping behaviour</td></tr>
+              <tr><td><code>.justify-content-start/center/end/between/around/evenly</code></td><td>Main-axis alignment</td></tr>
+              <tr><td><code>.align-items-start/center/end/baseline/stretch</code></td><td>Cross-axis alignment</td></tr>
+              <tr><td><code>.align-self-*</code></td><td>Per-item cross-axis override</td></tr>
+              <tr><td><code>.flex-grow-1</code></td><td>Allow item to grow and fill remaining space</td></tr>
+              <tr><td><code>.flex-shrink-0</code></td><td>Prevent item from shrinking</td></tr>
+              <tr><td><code>.ms-auto</code></td><td>Push item to end (auto left margin)</td></tr>
+              <tr><td><code>.gap-*</code></td><td>Gap between flex items</td></tr>
+            </tbody>
+          </table>
+
+          <h4 class="mt-4">Common pattern: icon + text in a row</h4>
+          <div class="example-box mb-3">
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge bg-primary rounded-circle p-2">&nbsp;</span>
+              <span>Notification text goes here</span>
+              <span class="ms-auto text-secondary small">Just now</span>
+            </div>
+          </div>
+          <pre><code>&lt;div class="d-flex align-items-center gap-2"&gt;
+  &lt;!-- icon --&gt;
+  &lt;span&gt;Notification text&lt;/span&gt;
+  &lt;span class="ms-auto text-secondary small"&gt;Just now&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+        </section>
+
+        <!-- Display utilities -->
+        <section class="section-anchor mt-5" id="display">
+          <h2>Display utilities</h2>
+          <p>Show or hide elements at specific breakpoints.</p>
+          <table class="table table-bordered">
+            <thead class="table-light">
+              <tr><th>Class</th><th>Effect</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>.d-none</code></td><td>Hidden at all sizes</td></tr>
+              <tr><td><code>.d-md-none</code></td><td>Hidden on md and above</td></tr>
+              <tr><td><code>.d-none .d-md-block</code></td><td>Hidden on mobile, visible on md+</td></tr>
+              <tr><td><code>.d-block</code></td><td>Display block</td></tr>
+              <tr><td><code>.d-inline</code> / <code>.d-inline-block</code></td><td>Inline display variants</td></tr>
+              <tr><td><code>.visually-hidden</code></td><td>Hidden visually but available to screen readers</td></tr>
+              <tr><td><code>.visually-hidden-focusable</code></td><td>Hidden until focused (skip links)</td></tr>
+            </tbody>
+          </table>
+          <pre><code>&lt;!-- Mobile-only content --&gt;
+&lt;div class="d-md-none"&gt;Only visible on mobile&lt;/div&gt;
+
+&lt;!-- Desktop-only content --&gt;
+&lt;div class="d-none d-md-block"&gt;Only visible on desktop&lt;/div&gt;
+
+&lt;!-- Screen-reader only text --&gt;
+&lt;span class="visually-hidden"&gt;Loading...&lt;/span&gt;</code></pre>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container">
+      <p class="mb-0 small">University of Sheffield Design System &mdash; v1.0.0</p>
+    </div>
+  </footer>
+
+  <script src="../dist/v1.0.0/app.bundle.min.js"></script>
+</body>
+</html>

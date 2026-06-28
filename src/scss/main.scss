@@ -1,0 +1,126 @@
+// =============================================================
+// University of Sheffield Design System — Main SCSS Entry
+//
+// Import order is critical:
+//   1. Our colour tokens  — defines $uos-* variables
+//   2. Our typography tokens — defines $uos-font-* variables
+//   3. Our Bootstrap overrides — maps $uos-* to Bootstrap vars
+//   4. Bootstrap itself — reads our overrides via !default
+//   5. Our CSS custom properties — outputs :root vars
+// =============================================================
+
+// 1. UoS colour tokens
+@import 'colors';
+
+// 2. UoS typography tokens
+@import 'typography';
+
+// 3. Bootstrap variable overrides (must come before Bootstrap import)
+@import 'bootstrap-overrides';
+
+// 4. Full Bootstrap bundle (includes all components and utilities)
+@import 'bootstrap/scss/bootstrap';
+
+// 5. CSS custom properties layer (for plain-CSS consumers)
+@import 'custom-properties';
+
+// =============================================================
+// Post-Bootstrap refinements
+// Only add overrides here that cannot be achieved via variables.
+// =============================================================
+
+// Heading font applied via class as well as element for consistency
+h1, .h1,
+h2, .h2,
+h3, .h3,
+h4, .h4,
+h5, .h5,
+h6, .h6 {
+  font-family: $headings-font-family;
+}
+
+// Tighter letter spacing on display headings
+.display-1,
+.display-2,
+.display-3,
+.display-4,
+.display-5,
+.display-6 {
+  letter-spacing: -0.02em;
+}
+
+// ── CTA Primary Button — Electric Violet ─────────────────────
+// Per UoS digital brand guidelines, Electric Violet (#7000FF)
+// is the designated colour for call-to-action buttons.
+// $primary (Brand Violet) is kept for links, navbar, and focus.
+// Bootstrap 5.3 CSS custom properties allow per-component overrides.
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #{$uos-electric-violet};
+  --bs-btn-border-color: #{$uos-electric-violet};
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #{$uos-dark-violet};
+  --bs-btn-hover-border-color: #{$uos-dark-violet};
+  --bs-btn-focus-shadow-rgb: 112, 0, 255;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #{$uos-dark-violet};
+  --bs-btn-active-border-color: #{$uos-dark-violet};
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: #{$uos-electric-violet};
+  --bs-btn-disabled-border-color: #{$uos-electric-violet};
+}
+
+// Outline primary retains Brand Violet (navbar-matched, lower emphasis)
+.btn-outline-primary {
+  --bs-btn-color: #{$uos-brand-violet};
+  --bs-btn-border-color: #{$uos-brand-violet};
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #{$uos-brand-violet};
+  --bs-btn-hover-border-color: #{$uos-brand-violet};
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #{$uos-dark-violet};
+  --bs-btn-active-border-color: #{$uos-dark-violet};
+}
+
+// Navbar brand — full opacity
+.navbar-dark .navbar-brand,
+.navbar[data-bs-theme="dark"] .navbar-brand {
+  font-weight: 700;
+}
+
+// ── Skip navigation link ──────────────────────────────────────
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  padding: 0.75rem 1.25rem;
+  background: $uos-brand-violet;
+  color: $uos-wave-white;
+  font-weight: 600;
+  text-decoration: none;
+  z-index: 9999;
+  border-radius: 0 0 $border-radius $border-radius;
+
+  &:focus {
+    top: 0;
+    outline: 3px solid $uos-wave-white;
+    outline-offset: 2px;
+  }
+}
+
+// ── Global focus ring ─────────────────────────────────────────
+:focus-visible {
+  outline: 3px solid $uos-brand-violet;
+  outline-offset: 2px;
+}
+
+// ── Colour swatch utility ─────────────────────────────────────
+// Documentation only — not part of the public API
+.uos-swatch {
+  display: inline-block;
+  width: 3rem;
+  height: 3rem;
+  border-radius: $border-radius;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  vertical-align: middle;
+}

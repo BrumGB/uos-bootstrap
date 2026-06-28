@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessibility — UoS Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../dist/v1.0.0/app.min.css">
+  <style>
+    .docs-sidebar { position: sticky; top: 1.5rem; }
+    .docs-nav .nav-link { color: #555; padding: .3rem .75rem; font-size: .9rem; }
+    .docs-nav .nav-link:hover, .docs-nav .nav-link.active { color: #440099; }
+    .docs-nav .nav-heading { font-size: .75rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .08em; color: #9b9b9b; padding: .5rem .75rem 0; }
+    pre { background: #f5f5f5; border: 1px solid #e8e8e8; border-radius: .25rem;
+      padding: 1rem; font-size: .875rem; overflow-x: auto; }
+    .do-dont { border-left: 4px solid; border-radius: .25rem; padding: .75rem 1rem; }
+    .do-dont.do { border-color: #1D6F42; background: #f0faf4; }
+    .do-dont.dont { border-color: #C62828; background: #fff5f5; }
+    .section-anchor { padding-top: 4.5rem; margin-top: -3rem; }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">UoS Design System</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Getting Started</a></li>
+          <li class="nav-item"><a class="nav-link" href="colors.html">Colours</a></li>
+          <li class="nav-item"><a class="nav-link" href="typography.html">Typography</a></li>
+          <li class="nav-item"><a class="nav-link" href="components.html">Components</a></li>
+          <li class="nav-item"><a class="nav-link" href="layout.html">Layout</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="accessibility.html">Accessibility</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid">
+    <div class="row">
+      <nav class="col-lg-2 d-none d-lg-block border-end py-4 docs-sidebar" aria-label="Page sections">
+        <ul class="nav flex-column docs-nav">
+          <li class="docs-nav-heading">On this page</li>
+          <li><a class="nav-link" href="#principles">Principles</a></li>
+          <li><a class="nav-link" href="#skip-links">Skip links</a></li>
+          <li><a class="nav-link" href="#focus">Focus management</a></li>
+          <li><a class="nav-link" href="#colour">Colour &amp; contrast</a></li>
+          <li><a class="nav-link" href="#images">Images &amp; icons</a></li>
+          <li><a class="nav-link" href="#forms-a11y">Forms</a></li>
+          <li><a class="nav-link" href="#screen-reader">Screen readers</a></li>
+          <li><a class="nav-link" href="#testing">Testing tools</a></li>
+        </ul>
+      </nav>
+
+      <main id="main-content" class="col-lg-8 py-5 px-4 px-lg-5">
+
+        <h1 class="mb-2">Accessibility</h1>
+        <p class="lead mb-4">University of Sheffield web applications must meet <strong>WCAG 2.1 Level AA</strong> as required by the UK Public Sector Accessibility Regulations 2018.</p>
+        <div class="alert alert-info mb-5" role="note">
+          This page covers the most common accessibility patterns. For a full reference, consult the <a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener">WCAG 2.1 guidelines</a> and the <a href="https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps" target="_blank" rel="noopener">UK accessibility regulations guidance</a>.
+        </div>
+
+        <!-- Principles -->
+        <section class="section-anchor" id="principles">
+          <h2>Core principles</h2>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="card h-100">
+                <div class="card-body">
+                  <h5 class="card-title">Perceivable</h5>
+                  <p class="card-text text-secondary">All content must be perceivable. Provide text alternatives for non-text content. Ensure sufficient colour contrast. Don&rsquo;t rely on sensory characteristics alone (colour, shape, position).</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card h-100">
+                <div class="card-body">
+                  <h5 class="card-title">Operable</h5>
+                  <p class="card-text text-secondary">All functionality must be operable via keyboard alone. Provide visible focus indicators. Don&rsquo;t use time limits unless essential. Avoid content that flashes more than 3 times per second.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card h-100">
+                <div class="card-body">
+                  <h5 class="card-title">Understandable</h5>
+                  <p class="card-text text-secondary">Content and operation must be understandable. Declare the language. Provide helpful error messages. Don&rsquo;t change context unexpectedly on focus or input.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card h-100">
+                <div class="card-body">
+                  <h5 class="card-title">Robust</h5>
+                  <p class="card-text text-secondary">Content must be robust enough to be interpreted by assistive technologies. Use valid HTML. Use ARIA only when HTML semantics are insufficient.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Skip links -->
+        <section class="section-anchor mt-5" id="skip-links">
+          <h2>Skip navigation links</h2>
+          <p>A skip link allows keyboard users to bypass the navigation and jump directly to the main content. Include one on every page as the <strong>first focusable element</strong>.</p>
+          <p>The <code>.skip-link</code> class is built into this design system. It is visually hidden until focused, then appears in the top-left corner.</p>
+          <pre><code>&lt;!-- First element inside &lt;body&gt; --&gt;
+&lt;a href="#main-content" class="skip-link"&gt;Skip to main content&lt;/a&gt;
+
+&lt;nav ...&gt;&lt;/nav&gt;
+
+&lt;main id="main-content"&gt;
+  &lt;!-- Page content --&gt;
+&lt;/main&gt;</code></pre>
+        </section>
+
+        <!-- Focus -->
+        <section class="section-anchor mt-5" id="focus">
+          <h2>Focus management</h2>
+          <p>All interactive elements must have a visible focus indicator. This design system provides a 3px violet focus ring on all focusable elements using the <code>:focus-visible</code> pseudo-class.</p>
+
+          <h4 class="mt-4">Focus order</h4>
+          <ul>
+            <li>Ensure the focus order follows the visual reading order (top-to-bottom, left-to-right)</li>
+            <li>Avoid <code>tabindex</code> values greater than 0 — they create confusing tab order</li>
+            <li>Use <code>tabindex="0"</code> to make non-interactive elements focusable only when necessary</li>
+            <li>Use <code>tabindex="-1"</code> to allow programmatic focus without entering the tab order</li>
+          </ul>
+
+          <h4 class="mt-4">Managing focus in dynamic content</h4>
+          <p>When content appears dynamically (e.g., a modal opens, a form validation error appears), move focus to the new content so keyboard users are aware of the change.</p>
+          <pre><code>// Move focus to modal when it opens
+document.getElementById('myModal').addEventListener('shown.bs.modal', () => {
+  document.getElementById('modalTitle').focus()
+})
+
+// Move focus to error summary when form is submitted with errors
+const errorSummary = document.getElementById('error-summary')
+if (errorSummary) {
+  errorSummary.setAttribute('tabindex', '-1')
+  errorSummary.focus()
+}</code></pre>
+        </section>
+
+        <!-- Colour & contrast -->
+        <section class="section-anchor mt-5" id="colour">
+          <h2>Colour &amp; contrast</h2>
+          <p>WCAG 2.1 AA requires:</p>
+          <ul>
+            <li><strong>4.5:1</strong> contrast ratio for normal text (under 18pt / 14pt bold)</li>
+            <li><strong>3:1</strong> contrast ratio for large text (18pt+ / 14pt+ bold) and UI components</li>
+          </ul>
+
+          <div class="do-dont do mt-3">
+            <strong>Do:</strong> use text colours from the approved palette. Brand Violet (#440099) on white achieves 8.7:1 — well above AA and AAA thresholds.
+          </div>
+          <div class="do-dont dont mt-2">
+            <strong>Don&rsquo;t:</strong> rely on colour alone to convey information. Always supplement with text, icons, or patterns. Example: an error state needs both the red border and an explicit error message.
+          </div>
+          <div class="do-dont dont mt-2">
+            <strong>Don&rsquo;t:</strong> use <code>.text-muted</code> (<code>#9B9B9B</code>) for body text on white — it only achieves 2.9:1, which fails AA.
+          </div>
+        </section>
+
+        <!-- Images & icons -->
+        <section class="section-anchor mt-5" id="images">
+          <h2>Images &amp; icons</h2>
+          <h4>Meaningful images</h4>
+          <pre><code>&lt;!-- Descriptive alt text required --&gt;
+&lt;img src="graduation.jpg" alt="Students in graduation gowns at Sheffield Town Hall"&gt;</code></pre>
+
+          <h4 class="mt-3">Decorative images</h4>
+          <pre><code>&lt;!-- Decorative: empty alt, role="presentation" --&gt;
+&lt;img src="divider.png" alt="" role="presentation"&gt;</code></pre>
+
+          <h4 class="mt-3">Icon-only buttons</h4>
+          <pre><code>&lt;!-- Provide accessible name via aria-label --&gt;
+&lt;button type="button" class="btn btn-outline-secondary" aria-label="Delete item"&gt;
+  &lt;svg aria-hidden="true" ...&gt;&lt;/svg&gt;
+&lt;/button&gt;</code></pre>
+
+          <div class="do-dont dont mt-3">
+            <strong>Don&rsquo;t:</strong> use <code>alt=""</code> for meaningful images or <code>alt="image"</code> / <code>alt="photo"</code> as filler. Screen readers announce "image" automatically; the alt should describe <em>what the image shows</em>.
+          </div>
+        </section>
+
+        <!-- Forms a11y -->
+        <section class="section-anchor mt-5" id="forms-a11y">
+          <h2>Forms</h2>
+          <ul>
+            <li>Every input must have a visible <code>&lt;label&gt;</code> associated via <code>for</code>/<code>id</code></li>
+            <li>Group related inputs with <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code></li>
+            <li>Error messages must identify the field and describe how to fix the error</li>
+            <li>Associate error messages with inputs using <code>aria-describedby</code></li>
+            <li>Mark required fields with <code>required</code> and <code>aria-required="true"</code></li>
+          </ul>
+          <pre><code>&lt;div class="mb-3"&gt;
+  &lt;label for="email" class="form-label"&gt;
+    Email address &lt;span class="text-danger" aria-hidden="true"&gt;*&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;input type="email" class="form-control is-invalid"
+    id="email" name="email"
+    required aria-required="true"
+    aria-describedby="email-error"&gt;
+  &lt;div id="email-error" class="invalid-feedback"&gt;
+    Enter a valid email address, for example name@sheffield.ac.uk
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </section>
+
+        <!-- Screen readers -->
+        <section class="section-anchor mt-5" id="screen-reader">
+          <h2>Screen reader utilities</h2>
+          <table class="table table-bordered">
+            <thead class="table-light">
+              <tr><th>Class / attribute</th><th>Effect</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>.visually-hidden</code></td><td>Hidden visually, present in the accessibility tree</td></tr>
+              <tr><td><code>.visually-hidden-focusable</code></td><td>Hidden until focused — for skip links</td></tr>
+              <tr><td><code>aria-label="..."</code></td><td>Provides an accessible name overriding visible text</td></tr>
+              <tr><td><code>aria-describedby="id"</code></td><td>Associates descriptive text (e.g., error messages)</td></tr>
+              <tr><td><code>aria-live="polite"</code></td><td>Announces dynamic content changes without interrupting</td></tr>
+              <tr><td><code>aria-live="assertive"</code></td><td>Announces immediately — use for urgent errors only</td></tr>
+              <tr><td><code>aria-hidden="true"</code></td><td>Removes element from accessibility tree (decorative icons)</td></tr>
+              <tr><td><code>role="alert"</code></td><td>Urgent message — announced immediately</td></tr>
+              <tr><td><code>role="status"</code></td><td>Non-urgent status update</td></tr>
+            </tbody>
+          </table>
+
+          <h4 class="mt-4">Live regions for dynamic updates</h4>
+          <pre><code>&lt;!-- Status bar that screen readers will announce when updated --&gt;
+&lt;div id="status-bar" role="status" aria-live="polite" class="visually-hidden"&gt;
+  &lt;!-- Update this text via JavaScript when async operations complete --&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  function setStatus(message) {
+    document.getElementById('status-bar').textContent = message
+  }
+  setStatus('Your changes have been saved.')
+&lt;/script&gt;</code></pre>
+        </section>
+
+        <!-- Testing tools -->
+        <section class="section-anchor mt-5" id="testing">
+          <h2>Testing tools</h2>
+          <p>Use a combination of automated and manual testing. Automated tools catch ~30–40% of issues — manual testing with a screen reader and keyboard is essential.</p>
+
+          <h4>Automated</h4>
+          <ul>
+            <li><a href="https://wave.webaim.org/" target="_blank" rel="noopener">WAVE</a> — browser extension for visual accessibility feedback</li>
+            <li><a href="https://www.deque.com/axe/" target="_blank" rel="noopener">axe DevTools</a> — browser extension, integrates with CI/CD</li>
+            <li><a href="https://developer.chrome.com/docs/lighthouse/accessibility/" target="_blank" rel="noopener">Lighthouse Accessibility audit</a> — in Chrome DevTools</li>
+            <li><a href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener">WebAIM Contrast Checker</a> — manual colour contrast verification</li>
+          </ul>
+
+          <h4 class="mt-3">Manual — keyboard testing</h4>
+          <ol>
+            <li>Navigate through the entire page using <kbd>Tab</kbd> only</li>
+            <li>Confirm every interactive element is reachable and has a visible focus indicator</li>
+            <li>Operate dropdowns with <kbd>Enter</kbd> / <kbd>Space</kbd> and <kbd>Escape</kbd></li>
+            <li>Confirm modals trap focus and return it on close</li>
+          </ol>
+
+          <h4 class="mt-3">Manual — screen reader testing</h4>
+          <ul>
+            <li><strong>NVDA</strong> (Windows, free) + Firefox — most common in UK public sector</li>
+            <li><strong>JAWS</strong> (Windows, commercial) + Chrome</li>
+            <li><strong>VoiceOver</strong> (macOS/iOS, built-in) + Safari</li>
+          </ul>
+
+          <div class="alert alert-warning mt-3" role="note">
+            <strong>Accessibility is a legal requirement.</strong> The UK Public Sector Accessibility Regulations 2018 require all public sector websites to meet WCAG 2.1 AA and publish an accessibility statement. Non-compliance can result in enforcement action.
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container">
+      <p class="mb-0 small">University of Sheffield Design System &mdash; v1.0.0</p>
+    </div>
+  </footer>
+
+  <script src="../dist/v1.0.0/app.bundle.min.js"></script>
+</body>
+</html>

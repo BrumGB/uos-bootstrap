@@ -1,0 +1,25 @@
+// =============================================================
+// University of Sheffield Design System — Typography Tokens
+//
+// Fonts: Source Sans 3 (body) + Source Serif 4 (headings)
+// Both are published under the SIL Open Font License (OFL) and
+// are available via Google Fonts — safe to use without licensing
+// concerns. Do NOT redistribute the font files from node_modules.
+//
+// Include in consuming app HTML <head>:
+//   <link rel="preconnect" href="https://fonts.googleapis.com">
+//   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+//   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;700&display=swap" rel="stylesheet">
+//
+// Or self-host using Fontsource:
+//   npm install @fontsource/source-sans-3 @fontsource/source-serif-4
+// =============================================================
+
+// ── Font families ─────────────────────────────────────────────
+$uos-font-family-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont,
+  'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+$uos-font-family-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+
+$uos-font-family-mono: SFMono-Regular, Menlo, Monaco, Consolas,
+  'Liberation Mono', 'Courier New', monospace;

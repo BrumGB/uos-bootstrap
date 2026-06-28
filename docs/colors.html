@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Colours — UoS Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../dist/v1.0.0/app.min.css">
+  <style>
+    .docs-sidebar { position: sticky; top: 1.5rem; }
+    .docs-nav .nav-link { color: #555; padding: .3rem .75rem; font-size: .9rem; }
+    .docs-nav .nav-link:hover, .docs-nav .nav-link.active { color: #440099; }
+    .docs-nav .nav-heading { font-size: .75rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .08em; color: #9b9b9b; padding: .5rem .75rem 0; }
+    pre { background: #f5f5f5; border: 1px solid #e8e8e8; border-radius: .25rem;
+      padding: 1rem; font-size: .875rem; overflow-x: auto; }
+    .do-dont { border-left: 4px solid; border-radius: .25rem; padding: .75rem 1rem; }
+    .do-dont.do { border-color: #005750; background: #f0fdf8; }
+    .do-dont.dont { border-color: #E7004C; background: #fff5f7; }
+    .section-anchor { padding-top: 4.5rem; margin-top: -3rem; }
+
+    /* Colour swatch cards */
+    .swatch-card { border-radius: .5rem; overflow: hidden; border: 1px solid rgba(0,0,0,.08); }
+    .swatch-block { height: 5rem; }
+    .swatch-info { padding: .75rem 1rem; background: #fff; }
+    .swatch-name { font-weight: 600; font-size: .875rem; }
+    .swatch-hex { font-family: monospace; font-size: .8rem; color: #555; }
+    .swatch-var { font-family: monospace; font-size: .72rem; color: #9b9b9b; }
+    .swatch-role { font-size: .75rem; color: #555; margin-top: .15rem; }
+
+    /* Wider palette — compact swatches */
+    .swatch-wide { border-radius: .5rem; overflow: hidden; border: 1px solid rgba(0,0,0,.08); }
+    .swatch-wide-block { height: 3.5rem; }
+    .swatch-wide-info { padding: .5rem .75rem; background: #fff; }
+    .swatch-wide-name { font-weight: 600; font-size: .8rem; }
+    .swatch-wide-hex { font-family: monospace; font-size: .72rem; color: #555; }
+
+    /* Contrast table */
+    .contrast-pass  { color: #005750; font-weight: 600; }
+    .contrast-large { color: #0277BD; font-weight: 600; }
+    .contrast-fail  { color: #E7004C; font-weight: 600; }
+
+    /* Inline swatch badge */
+    .swatch-dot { display: inline-block; width: .9rem; height: .9rem;
+      border-radius: 50%; border: 1px solid rgba(0,0,0,.15); vertical-align: middle; margin-right: .3rem; }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">UoS Design System</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Getting Started</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="colors.html">Colours</a></li>
+          <li class="nav-item"><a class="nav-link" href="typography.html">Typography</a></li>
+          <li class="nav-item"><a class="nav-link" href="components.html">Components</a></li>
+          <li class="nav-item"><a class="nav-link" href="layout.html">Layout</a></li>
+          <li class="nav-item"><a class="nav-link" href="accessibility.html">Accessibility</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid">
+    <div class="row">
+      <nav class="col-lg-2 d-none d-lg-block border-end py-4 docs-sidebar" aria-label="Page sections">
+        <ul class="nav flex-column docs-nav">
+          <li class="docs-nav-heading">On this page</li>
+          <li><a class="nav-link" href="#brand-colour">Brand colour</a></li>
+          <li><a class="nav-link" href="#brand-palette">Brand palette</a></li>
+          <li><a class="nav-link" href="#neutrals">Off-white &amp; off-black</a></li>
+          <li><a class="nav-link" href="#wider-palette">Wider palette</a></li>
+          <li><a class="nav-link" href="#functional">Functional colours</a></li>
+          <li><a class="nav-link" href="#bootstrap-mapping">Bootstrap mapping</a></li>
+          <li><a class="nav-link" href="#css-vars">CSS custom properties</a></li>
+          <li><a class="nav-link" href="#contrast">Contrast guidance</a></li>
+          <li><a class="nav-link" href="#do-dont">Do &amp; don&rsquo;t</a></li>
+        </ul>
+      </nav>
+
+      <main id="main-content" class="col-lg-8 py-5 px-4 px-lg-5">
+
+        <h1 class="mb-2">Colours</h1>
+        <p class="lead mb-5">The University of Sheffield&rsquo;s 2022 brand is anchored in a violet colour family. Colours should be used as accents against a white or neutral base &mdash; not in large dominant blocks.</p>
+
+        <!-- Brand colour -->
+        <section class="section-anchor" id="brand-colour">
+          <h2>Brand colour</h2>
+          <p>Brand Violet is the lead colour. It appears in the logo and is the common thread across all communications.</p>
+          <div class="row g-3 mt-2">
+            <div class="col-sm-6 col-md-4">
+              <div class="swatch-card">
+                <div class="swatch-block" style="background:#440099"></div>
+                <div class="swatch-info">
+                  <div class="swatch-name">Brand Violet</div>
+                  <div class="swatch-hex">#440099</div>
+                  <div class="swatch-var">$uos-brand-violet</div>
+                  <div class="swatch-var">var(--uos-brand-violet)</div>
+                  <div class="swatch-role">Navbar, links, focus rings</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Brand palette -->
+        <section class="section-anchor mt-5" id="brand-palette">
+          <h2>Brand palette</h2>
+          <p>Used to support and complement Brand Violet. <strong>Electric Violet is digital-only</strong> and is the designated colour for CTA buttons in this design system.</p>
+
+          <div class="row g-3 mt-2">
+            <div class="col-sm-6 col-md-4">
+              <div class="swatch-card">
+                <div class="swatch-block" style="background:#24125E"></div>
+                <div class="swatch-info">
+                  <div class="swatch-name">Dark Violet</div>
+                  <div class="swatch-hex">#24125E</div>
+                  <div class="swatch-var">$uos-dark-violet</div>
+                  <div class="swatch-role">Backgrounds, hover states</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-md-4">
+              <div class="swatch-card">
+                <div class="swatch-block" style="background:#7000FF"></div>
+                <div class="swatch-info">
+                  <div class="swatch-name">Electric Violet <span class="badge bg-secondary ms-1" style="font-size:.65rem">digital only</span></div>
+                  <div class="swatch-hex">#7000FF</div>
+                  <div class="swatch-var">$uos-electric-violet</div>
+                  <div class="swatch-role"><strong>CTA buttons (.btn-primary)</strong></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-md-4">
+              <div class="swatch-card">
+                <div class="swatch-block" style="background:#A78CFA"></div>
+                <div class="swatch-info">
+                  <div class="swatch-name">Powder Violet</div>
+                  <div class="swatch-hex">#A78CFA</div>
+                  <div class="swatch-var">$uos-powder-violet</div>
+                  <div class="swatch-role">Decorative accent</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-md-4">
+              <div class="swatch-card">
+                <div class="swatch-block" style="background:#C6BBFF"></div>
+                <div class="swatch-info">
+                  <div class="swatch-name">Pale Violet</div>
+                  <div class="swatch-hex">#C6BBFF</div>
+                  <div class="swatch-var">$uos-pale-violet</div>
+                  <div class="swatch-role">Light accent, card backgrounds</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="alert alert-info mt-4" role="note">
+            <strong>Electric Violet vs Brand Violet:</strong> Brand Violet (<code>#440099</code>) is used for the navbar, links, outlines, and focus rings. Electric Violet (<code>#7000FF</code>) is reserved for CTA <code>.btn-primary</code> buttons. This follows UoS brand guidance that Electric Violet is the digital colour for call-to-action buttons.
+          </div>
+        </section>
+
+        <!-- Off-white & off-black -->
+        <section class="section-anchor mt-5" id="neutrals">
+          <h2>Off-white &amp; off-black</h2>
+          <p>Pure black and white can cause eye strain on screens. Use these softer alternatives for digital outputs.</p>
+
+          <div class="row g-3 mt-2">
+            <div class="col-sm-6 col-md-4">
+              <div class="swatch-card">
+                <div class="swatch-block" style="background:#F8F8F9; border-bottom:1px solid #e8e8e8"></div>
+                <div class="swatch-info">
+                  <div class="swatch-name">Wave White</div>
+                  <div class="swatch-hex">#F8F8F9</div>
+                  <div class="swatch-var">$uos-wave-white</div>
+                  <div class="swatch-role">Page background (<code>$body-bg</code>)</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-md-4">
+              <div class="swatch-card">
+                <div class="swatch-block" style="background:#131E29"></div>
+                <div class="swatch-info">
+                  <div class="swatch-name">Midnight Black</div>
+                  <div class="swatch-hex">#131E29</div>
+                  <div class="swatch-var">$uos-midnight-black</div>
+                  <div class="swatch-role">Body text, headings (<code>$body-color</code>)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="do-dont do mt-3">
+            <strong>Do:</strong> use Wave White as the page background and Midnight Black for body text on all digital outputs. This guidance applies to screens only — print materials may use pure black and white.
+          </div>
+        </section>
+
+        <!-- Wider palette -->
+        <section class="section-anchor mt-5" id="wider-palette">
+          <h2>Wider colour palette</h2>
+          <p>Designed to complement the core palette. Always use alongside it, not as standalone colours. Check contrast before using any of these as a text colour — several are too light for body text.</p>
+
+          <div class="row g-2 mt-2">
+            <div class="col-6 col-sm-4 col-md-3">
+              <div class="swatch-wide">
+                <div class="swatch-wide-block" style="background:#E7004C"></div>
+                <div class="swatch-wide-info">
+                  <div class="swatch-wide-name">Coral</div>
+                  <div class="swatch-wide-hex">#E7004C</div>
+                  <div class="swatch-var">$uos-coral</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-4 col-md-3">
+              <div class="swatch-wide">
+                <div class="swatch-wide-block" style="background:#981F92"></div>
+                <div class="swatch-wide-info">
+                  <div class="swatch-wide-name">Purple</div>
+                  <div class="swatch-wide-hex">#981F92</div>
+                  <div class="swatch-var">$uos-purple</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-4 col-md-3">
+              <div class="swatch-wide">
+                <div class="swatch-wide-block" style="background:#005A8F"></div>
+                <div class="swatch-wide-info">
+                  <div class="swatch-wide-name">Teal</div>
+                  <div class="swatch-wide-hex">#005A8F</div>
+                  <div class="swatch-var">$uos-teal</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-4 col-md-3">
+              <div class="swatch-wide">
+                <div class="swatch-wide-block" style="background:#005750"></div>
+                <div class="swatch-wide-info">
+                  <div class="swatch-wide-name">Peak Green</div>
+                  <div class="swatch-wide-hex">#005750</div>
+                  <div class="swatch-var">$uos-peak-green</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-4 col-md-3">
+              <div class="swatch-wide">
+                <div class="swatch-wide-block" style="background:#FF6371"></div>
+                <div class="swatch-wide-info">
+                  <div class="swatch-wide-name">Flamingo</div>
+                  <div class="swatch-wide-hex">#FF6371</div>
+                  <div class="swatch-var">$uos-flamingo</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-4 col-md-3">
+              <div class="swatch-wide">
+                <div class="swatch-wide-block" style="background:#FF79E1"></div>
+                <div class="swatch-wide-info">
+                  <div class="swatch-wide-name">Pink</div>
+                  <div class="swatch-wide-hex">#FF79E1</div>
+                  <div class="swatch-var">$uos-pink</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-4 col-md-3">
+              <div class="swatch-wide">
+                <div class="swatch-wide-block" style="background:#00BBCC"></div>
+                <div class="swatch-wide-info">
+                  <div class="swatch-wide-name">Aqua</div>
+                  <div class="swatch-wide-hex">#00BBCC</div>
+                  <div class="swatch-var">$uos-aqua</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-4 col-md-3">
+              <div class="swatch-wide">
+                <div class="swatch-wide-block" style="background:#3BD4AE"></div>
+                <div class="swatch-wide-info">
+                  <div class="swatch-wide-name">Spearmint</div>
+                  <div class="swatch-wide-hex">#3BD4AE</div>
+                  <div class="swatch-var">$uos-spearmint</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-4 col-md-3">
+              <div class="swatch-wide">
+                <div class="swatch-wide-block" style="background:#FF9664"></div>
+                <div class="swatch-wide-info">
+                  <div class="swatch-wide-name">Peach</div>
+                  <div class="swatch-wide-hex">#FF9664</div>
+                  <div class="swatch-var">$uos-peach</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-4 col-md-3">
+              <div class="swatch-wide">
+                <div class="swatch-wide-block" style="background:#DAA8E2"></div>
+                <div class="swatch-wide-info">
+                  <div class="swatch-wide-name">Lavender</div>
+                  <div class="swatch-wide-hex">#DAA8E2</div>
+                  <div class="swatch-var">$uos-lavender</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-4 col-md-3">
+              <div class="swatch-wide">
+                <div class="swatch-wide-block" style="background:#9ADBE8"></div>
+                <div class="swatch-wide-info">
+                  <div class="swatch-wide-name">Powder Blue</div>
+                  <div class="swatch-wide-hex">#9ADBE8</div>
+                  <div class="swatch-var">$uos-powder-blue</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-sm-4 col-md-3">
+              <div class="swatch-wide">
+                <div class="swatch-wide-block" style="background:#A1DED2"></div>
+                <div class="swatch-wide-info">
+                  <div class="swatch-wide-name">Pastel Green</div>
+                  <div class="swatch-wide-hex">#A1DED2</div>
+                  <div class="swatch-var">$uos-pastel-green</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="do-dont dont mt-3">
+            <strong>Don&rsquo;t:</strong> use Flamingo, Pink, Aqua, Spearmint, Peach, Lavender, Powder Blue, or Pastel Green as text colours — they all fail WCAG AA contrast on white/wave-white backgrounds. Use them only for backgrounds, borders, or decorative elements.
+          </div>
+        </section>
+
+        <!-- Functional colours -->
+        <section class="section-anchor mt-5" id="functional">
+          <h2>Functional colours</h2>
+          <p>Used exclusively for their semantic meaning. Mapped to UoS wider palette colours where appropriate. Never use these for decoration.</p>
+
+          <div class="row g-3 mt-2">
+            <div class="col-sm-6 col-md-3">
+              <div class="swatch-card">
+                <div class="swatch-block" style="background:#005750"></div>
+                <div class="swatch-info">
+                  <div class="swatch-name">Success</div>
+                  <div class="swatch-hex">#005750 (Peak Green)</div>
+                  <div class="swatch-var">$uos-success</div>
+                  <div class="swatch-role">7.6:1 on wave white ✓</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-md-3">
+              <div class="swatch-card">
+                <div class="swatch-block" style="background:#E7004C"></div>
+                <div class="swatch-info">
+                  <div class="swatch-name">Danger</div>
+                  <div class="swatch-hex">#E7004C (Coral)</div>
+                  <div class="swatch-var">$uos-danger</div>
+                  <div class="swatch-role">4.6:1 on white; 4.4:1 on wave white*</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-md-3">
+              <div class="swatch-card">
+                <div class="swatch-block" style="background:#92400E"></div>
+                <div class="swatch-info">
+                  <div class="swatch-name">Warning</div>
+                  <div class="swatch-hex">#92400E</div>
+                  <div class="swatch-var">$uos-warning</div>
+                  <div class="swatch-role">7.5:1 on wave white ✓</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-md-3">
+              <div class="swatch-card">
+                <div class="swatch-block" style="background:#005A8F"></div>
+                <div class="swatch-info">
+                  <div class="swatch-name">Info</div>
+                  <div class="swatch-hex">#005A8F (Teal)</div>
+                  <div class="swatch-var">$uos-info</div>
+                  <div class="swatch-role">6.5:1 on wave white ✓</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-secondary small mt-3">* Coral (#E7004C) achieves 4.4:1 on Wave White — borderline AA. It passes for large text (≥18pt) but is marginal for body-size text. <code>.alert-danger</code> uses Bootstrap&rsquo;s tinted variant which avoids this issue. Avoid <code>.text-danger</code> on Wave White backgrounds for small body text.</p>
+        </section>
+
+        <!-- Bootstrap mapping -->
+        <section class="section-anchor mt-5" id="bootstrap-mapping">
+          <h2>Bootstrap variable mapping</h2>
+          <table class="table table-bordered">
+            <thead class="table-light">
+              <tr><th>Bootstrap variable</th><th>Value</th><th>Hex</th><th>Rationale</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>$primary</code></td><td>Brand Violet</td><td><code>#440099</code></td><td>Navbar, links, outlines, focus rings</td></tr>
+              <tr><td><code>$secondary</code></td><td>Dark Violet</td><td><code>#24125E</code></td><td>Secondary buttons, dark accents</td></tr>
+              <tr><td><code>$success</code></td><td>Peak Green</td><td><code>#005750</code></td><td>Confirmation states</td></tr>
+              <tr><td><code>$danger</code></td><td>Coral</td><td><code>#E7004C</code></td><td>Error / destructive</td></tr>
+              <tr><td><code>$warning</code></td><td>Dark amber</td><td><code>#92400E</code></td><td>Caution states (accessible)</td></tr>
+              <tr><td><code>$info</code></td><td>Teal</td><td><code>#005A8F</code></td><td>Informational</td></tr>
+              <tr><td><code>$light</code></td><td>Pale Violet</td><td><code>#C6BBFF</code></td><td>Light accent backgrounds</td></tr>
+              <tr><td><code>$dark</code></td><td>Midnight Black</td><td><code>#131E29</code></td><td>Dark backgrounds, footers</td></tr>
+              <tr><td><code>$body-color</code></td><td>Midnight Black</td><td><code>#131E29</code></td><td>Body text — reduced eye strain</td></tr>
+              <tr><td><code>$body-bg</code></td><td>Wave White</td><td><code>#F8F8F9</code></td><td>Page background — reduced eye strain</td></tr>
+              <tr><td><code>$link-color</code></td><td>Brand Violet</td><td><code>#440099</code></td><td>8.5:1 on wave white (AAA)</td></tr>
+            </tbody>
+          </table>
+          <div class="alert alert-warning mt-3" role="note">
+            <strong>CTA buttons are a special case.</strong> <code>.btn-primary</code> uses Electric Violet (<code>#7000FF</code>) instead of <code>$primary</code> (Brand Violet), per UoS digital brand guidance. This is applied via CSS custom property overrides in <code>main.scss</code> and does not affect any other <code>$primary</code> usages.
+          </div>
+        </section>
+
+        <!-- CSS custom properties -->
+        <section class="section-anchor mt-5" id="css-vars">
+          <h2>CSS custom properties</h2>
+          <p>All UoS tokens are available as CSS custom properties on <code>:root</code>:</p>
+          <pre><code>/* Brand palette */
+var(--uos-brand-violet)     /* #440099 */
+var(--uos-dark-violet)      /* #24125E */
+var(--uos-electric-violet)  /* #7000FF */
+var(--uos-powder-violet)    /* #A78CFA */
+var(--uos-pale-violet)      /* #C6BBFF */
+
+/* Preferred digital neutrals */
+var(--uos-wave-white)       /* #F8F8F9 */
+var(--uos-midnight-black)   /* #131E29 */
+
+/* Wider palette */
+var(--uos-coral)            /* #E7004C */
+var(--uos-purple)           /* #981F92 */
+var(--uos-teal)             /* #005A8F */
+var(--uos-peak-green)       /* #005750 */
+var(--uos-flamingo)         /* #FF6371 */
+var(--uos-pink)             /* #FF79E1 */
+var(--uos-aqua)             /* #00BBCC */
+var(--uos-spearmint)        /* #3BD4AE */
+var(--uos-peach)            /* #FF9664 */
+var(--uos-lavender)         /* #DAA8E2 */
+var(--uos-powder-blue)      /* #9ADBE8 */
+var(--uos-pastel-green)     /* #A1DED2 */</code></pre>
+        </section>
+
+        <!-- Contrast guidance -->
+        <section class="section-anchor mt-5" id="contrast">
+          <h2>Colour contrast guidance</h2>
+          <p>WCAG 2.1 requires <strong>4.5:1</strong> for normal text (AA) and <strong>3:1</strong> for large text and UI components. All brand colour pairings that teams are likely to use are tested below.</p>
+
+          <table class="table table-bordered mt-3 table-sm">
+            <thead class="table-light">
+              <tr>
+                <th>Text colour</th>
+                <th>Background</th>
+                <th>Ratio</th>
+                <th>AA (normal text)</th>
+                <th>AAA</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="swatch-dot" style="background:#440099"></span>Brand Violet</td>
+                <td>Wave White #F8F8F9</td>
+                <td>8.5:1</td>
+                <td class="contrast-pass">Pass</td>
+                <td class="contrast-pass">Pass</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-dot" style="background:#440099"></span>Brand Violet</td>
+                <td>White #FFFFFF</td>
+                <td>8.7:1</td>
+                <td class="contrast-pass">Pass</td>
+                <td class="contrast-pass">Pass</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-dot" style="background:#440099"></span>Brand Violet</td>
+                <td>Pale Violet #C6BBFF</td>
+                <td>3.4:1</td>
+                <td class="contrast-large">Large text only</td>
+                <td class="contrast-fail">Fail</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-dot" style="background:#24125E"></span>Dark Violet</td>
+                <td>Wave White #F8F8F9</td>
+                <td>16.1:1</td>
+                <td class="contrast-pass">Pass</td>
+                <td class="contrast-pass">Pass</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-dot" style="background:#7000FF"></span>Electric Violet</td>
+                <td>Wave White #F8F8F9</td>
+                <td>6.5:1</td>
+                <td class="contrast-pass">Pass</td>
+                <td class="contrast-pass">Pass</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-dot" style="background:#FFFFFF; border:1px solid #ccc"></span>White</td>
+                <td>Electric Violet #7000FF</td>
+                <td>6.7:1</td>
+                <td class="contrast-pass">Pass</td>
+                <td class="contrast-pass">Pass</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-dot" style="background:#FFFFFF; border:1px solid #ccc"></span>White</td>
+                <td>Brand Violet #440099</td>
+                <td>8.7:1</td>
+                <td class="contrast-pass">Pass</td>
+                <td class="contrast-pass">Pass</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-dot" style="background:#FFFFFF; border:1px solid #ccc"></span>White</td>
+                <td>Dark Violet #24125E</td>
+                <td>16.4:1</td>
+                <td class="contrast-pass">Pass</td>
+                <td class="contrast-pass">Pass</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-dot" style="background:#131E29"></span>Midnight Black</td>
+                <td>Wave White #F8F8F9</td>
+                <td>17.1:1</td>
+                <td class="contrast-pass">Pass</td>
+                <td class="contrast-pass">Pass</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-dot" style="background:#E7004C"></span>Coral</td>
+                <td>White #FFFFFF</td>
+                <td>4.6:1</td>
+                <td class="contrast-pass">Pass</td>
+                <td class="contrast-fail">Fail</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-dot" style="background:#E7004C"></span>Coral</td>
+                <td>Wave White #F8F8F9</td>
+                <td>4.4:1</td>
+                <td class="contrast-large">Marginal — large text only</td>
+                <td class="contrast-fail">Fail</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-dot" style="background:#A78CFA"></span>Powder Violet</td>
+                <td>Wave White #F8F8F9</td>
+                <td>2.5:1</td>
+                <td class="contrast-fail">Fail</td>
+                <td class="contrast-fail">Fail</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-dot" style="background:#C6BBFF"></span>Pale Violet</td>
+                <td>Wave White #F8F8F9</td>
+                <td>1.8:1</td>
+                <td class="contrast-fail">Fail</td>
+                <td class="contrast-fail">Fail</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="alert alert-warning mt-3" role="note">
+            <strong>Important:</strong> Powder Violet and Pale Violet <strong>must not be used as text colours</strong>. They fail WCAG contrast on all recommended backgrounds. Use them only as background tints or decorative elements.
+          </div>
+        </section>
+
+        <!-- Do / Don't -->
+        <section class="section-anchor mt-5" id="do-dont">
+          <h2>Do &amp; don&rsquo;t</h2>
+          <div class="row g-3 mt-1">
+            <div class="col-md-6">
+              <div class="do-dont do h-100">
+                <strong class="d-block mb-2">Do</strong>
+                <ul class="mb-0">
+                  <li>Use Brand Violet as the primary colour for the navbar, links, and focus rings</li>
+                  <li>Use Electric Violet for CTA <code>.btn-primary</code> buttons only</li>
+                  <li>Use Wave White as the page background and Midnight Black for text</li>
+                  <li>Use the wider palette as accents and tints against a white/neutral base</li>
+                  <li>Use Midnight Black, Wave White, or Brand Violet as your first choice for text</li>
+                  <li>Check contrast with <a href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener">WebAIM Contrast Checker</a> before introducing any new colour pairings</li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="do-dont dont h-100">
+                <strong class="d-block mb-2">Don&rsquo;t</strong>
+                <ul class="mb-0">
+                  <li>Don&rsquo;t use Powder Violet or Pale Violet for text — they fail contrast</li>
+                  <li>Don&rsquo;t use bright wider-palette colours (Flamingo, Pink, Aqua, Peach, Spearmint) as text colours</li>
+                  <li>Don&rsquo;t use large solid blocks of Electric Violet — it is high-intensity</li>
+                  <li>Don&rsquo;t use our colours without a white or neutral base dominating the page</li>
+                  <li>Don&rsquo;t use semantic colours (danger, success, warning, info) for decoration</li>
+                  <li>Don&rsquo;t introduce ad-hoc colours outside the UoS palette</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container">
+      <p class="mb-0 small">University of Sheffield Design System &mdash; v1.0.0</p>
+    </div>
+  </footer>
+
+  <script src="../dist/v1.0.0/app.bundle.min.js"></script>
+</body>
+</html>

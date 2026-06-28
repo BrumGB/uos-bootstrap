@@ -1,0 +1,58 @@
+// =============================================================
+// University of Sheffield Design System — Colour Tokens
+//
+// Official UoS 2022 brand identity colour palette.
+// Source: brand.sheffield.ac.uk / marketing@sheffield.ac.uk
+// =============================================================
+
+// ── Lead brand colour ─────────────────────────────────────────
+// Used in the logo and as the common thread across communications.
+$uos-brand-violet:    #440099;
+
+// ── Brand palette ─────────────────────────────────────────────
+// Use alongside brand violet to support and complement it.
+$uos-dark-violet:     #24125E; // Primarily used as a background colour
+$uos-electric-violet: #7000FF; // Digital only — primarily for CTA buttons
+$uos-powder-violet:   #A78CFA; // Accent colour
+$uos-pale-violet:     #C6BBFF; // Lighter accent colour
+
+// ── Preferred digital neutrals ────────────────────────────────
+// Pure black/white creates eye strain on screens.
+// Use these instead for digital outputs.
+$uos-wave-white:     #F8F8F9; // Page/section background
+$uos-midnight-black: #131E29; // Body text, headings
+
+// ── Wider colour palette ──────────────────────────────────────
+// Designed to complement the core palette.
+// Use alongside it — not as standalone colours.
+// Always verify contrast before using as a text colour.
+$uos-coral:        #E7004C;
+$uos-purple:       #981F92;
+$uos-teal:         #005A8F;
+$uos-peak-green:   #005750;
+$uos-flamingo:     #FF6371;
+$uos-pink:         #FF79E1;
+$uos-aqua:         #00BBCC;
+$uos-spearmint:    #3BD4AE;
+$uos-peach:        #FF9664;
+$uos-lavender:     #DAA8E2;
+$uos-powder-blue:  #9ADBE8;
+$uos-pastel-green: #A1DED2;
+
+// ── Greyscale utilities ───────────────────────────────────────
+// Not an official UoS palette — used for borders, dividers, and
+// layout helpers where brand colours are inappropriate.
+$uos-white:    #FFFFFF;
+$uos-grey-100: #F5F5F5;
+$uos-grey-200: #E8E8E8;
+$uos-grey-300: #D0D0D0;
+$uos-grey-500: #9B9B9B;
+$uos-grey-700: #555555;
+
+// ── Semantic / functional ─────────────────────────────────────
+// Mapped to UoS wider palette colours where semantically appropriate.
+// All meet WCAG AA (≥4.5:1) on Wave White (#F8F8F9) except where noted.
+$uos-success: $uos-peak-green;  // #005750 — 7.6:1 on wave white ✓
+$uos-danger:  $uos-coral;       // #E7004C — 4.4:1 on wave white (large text only); 4.6:1 on white ✓
+$uos-warning: #92400E;          // Dark amber — no direct brand mapping; 7.5:1 on wave white ✓
+$uos-info:    $uos-teal;        // #005A8F — 6.5:1 on wave white ✓

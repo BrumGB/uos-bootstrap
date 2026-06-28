@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typography — UoS Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../dist/v1.0.0/app.min.css">
+  <style>
+    .docs-sidebar { position: sticky; top: 1.5rem; }
+    .docs-nav .nav-link { color: #555; padding: .3rem .75rem; font-size: .9rem; }
+    .docs-nav .nav-link:hover, .docs-nav .nav-link.active { color: #440099; }
+    .docs-nav .nav-heading { font-size: .75rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .08em; color: #9b9b9b; padding: .5rem .75rem 0; }
+    pre { background: #f5f5f5; border: 1px solid #e8e8e8; border-radius: .25rem;
+      padding: 1rem; font-size: .875rem; overflow-x: auto; }
+    .section-anchor { padding-top: 4.5rem; margin-top: -3rem; }
+    .type-specimen { display: flex; align-items: baseline; gap: 1.5rem; padding: 1rem 0; border-bottom: 1px solid #e8e8e8; }
+    .type-specimen:last-child { border-bottom: none; }
+    .type-meta { flex: 0 0 10rem; font-size: .75rem; color: #9b9b9b; font-family: monospace; }
+    .type-example { flex: 1; }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">UoS Design System</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Getting Started</a></li>
+          <li class="nav-item"><a class="nav-link" href="colors.html">Colours</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="typography.html">Typography</a></li>
+          <li class="nav-item"><a class="nav-link" href="components.html">Components</a></li>
+          <li class="nav-item"><a class="nav-link" href="layout.html">Layout</a></li>
+          <li class="nav-item"><a class="nav-link" href="accessibility.html">Accessibility</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid">
+    <div class="row">
+      <nav class="col-lg-2 d-none d-lg-block border-end py-4 docs-sidebar" aria-label="Page sections">
+        <ul class="nav flex-column docs-nav">
+          <li class="docs-nav-heading">On this page</li>
+          <li><a class="nav-link" href="#fonts">Font families</a></li>
+          <li><a class="nav-link" href="#type-scale">Type scale</a></li>
+          <li><a class="nav-link" href="#headings">Headings</a></li>
+          <li><a class="nav-link" href="#display">Display headings</a></li>
+          <li><a class="nav-link" href="#body">Body text</a></li>
+          <li><a class="nav-link" href="#weights">Font weights</a></li>
+          <li><a class="nav-link" href="#utilities">Text utilities</a></li>
+          <li><a class="nav-link" href="#code">Code</a></li>
+          <li><a class="nav-link" href="#licensing">Font licensing</a></li>
+        </ul>
+      </nav>
+
+      <main id="main-content" class="col-lg-8 py-5 px-4 px-lg-5">
+
+        <h1 class="mb-2">Typography</h1>
+        <p class="lead mb-5">The UoS design system uses Source Serif 4 for headings and Source Sans 3 for body text, both published under the SIL Open Font License.</p>
+
+        <!-- Font families -->
+        <section class="section-anchor" id="fonts">
+          <h2>Font families</h2>
+
+          <div class="card mb-3">
+            <div class="card-body">
+              <p class="text-secondary small mb-1">$headings-font-family &mdash; Source Serif 4</p>
+              <p style="font-family:'Source Serif 4',serif; font-size:2rem; line-height:1.2; margin:0">The University of Sheffield</p>
+            </div>
+          </div>
+          <div class="card mb-3">
+            <div class="card-body">
+              <p class="text-secondary small mb-1">$font-family-sans-serif &mdash; Source Sans 3</p>
+              <p style="font-family:'Source Sans 3',sans-serif; font-size:1.125rem; line-height:1.6; margin:0">Delivering world-class research, teaching and innovation for the benefit of society.</p>
+            </div>
+          </div>
+
+          <h4>How to load the fonts</h4>
+          <p>Include the Google Fonts link in the <code>&lt;head&gt;</code> of every page. The <code>preconnect</code> hints reduce latency.</p>
+          <pre><code>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;700&amp;display=swap" rel="stylesheet"&gt;</code></pre>
+
+          <p>Or self-host via Fontsource (no external request):</p>
+          <pre><code>npm install @fontsource/source-sans-3 @fontsource/source-serif-4
+
+# In your own app's CSS entry:
+@import '@fontsource/source-sans-3/latin-300.css';
+@import '@fontsource/source-sans-3/latin-400.css';
+@import '@fontsource/source-sans-3/latin-600.css';
+@import '@fontsource/source-sans-3/latin-700.css';
+@import '@fontsource/source-serif-4/latin-400.css';
+@import '@fontsource/source-serif-4/latin-700.css';</code></pre>
+        </section>
+
+        <!-- Type scale -->
+        <section class="section-anchor mt-5" id="type-scale">
+          <h2>Type scale</h2>
+          <p>The scale uses a major third ratio (~1.25) for headings. Body text, small, and lead are fixed values chosen for readability. Bootstrap&rsquo;s RFS system scales headings fluidly on smaller viewports.</p>
+
+          <table class="table table-bordered mt-3">
+            <thead class="table-light">
+              <tr><th>Name</th><th>Variable</th><th>Desktop size</th><th>Use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Display 1</td><td><code>$display-1</code></td><td>clamp(3–5rem)</td><td>Hero headings</td></tr>
+              <tr><td>Display 2–6</td><td><code>$display-2</code>…</td><td>clamp(1.25–4.5rem)</td><td>Section heroes</td></tr>
+              <tr><td>h1 / .h1</td><td><code>$h1-font-size</code></td><td>2.5rem (40px)</td><td>Page title</td></tr>
+              <tr><td>h2 / .h2</td><td><code>$h2-font-size</code></td><td>2rem (32px)</td><td>Major section</td></tr>
+              <tr><td>h3 / .h3</td><td><code>$h3-font-size</code></td><td>1.75rem (28px)</td><td>Sub-section</td></tr>
+              <tr><td>h4 / .h4</td><td><code>$h4-font-size</code></td><td>1.5rem (24px)</td><td>Card heading</td></tr>
+              <tr><td>h5 / .h5</td><td><code>$h5-font-size</code></td><td>1.25rem (20px)</td><td>Small section</td></tr>
+              <tr><td>h6 / .h6</td><td><code>$h6-font-size</code></td><td>1rem (16px)</td><td>Label-level heading</td></tr>
+              <tr><td>Lead</td><td><code>$lead-font-size</code></td><td>1.125rem (18px)</td><td>Intro paragraphs</td></tr>
+              <tr><td>Body</td><td><code>$font-size-base</code></td><td>1rem (16px)</td><td>Default body text</td></tr>
+              <tr><td>Small / caption</td><td><code>$font-size-sm</code></td><td>0.875rem (14px)</td><td>Metadata, captions</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Headings -->
+        <section class="section-anchor mt-5" id="headings">
+          <h2>Headings</h2>
+          <p>Headings use Source Serif 4, weight 700. Use heading tags (<code>h1</code>–<code>h6</code>) for semantic structure, and <code>.h1</code>–<code>.h6</code> classes when you need the visual style without the semantic element.</p>
+
+          <div class="mt-4">
+            <div class="type-specimen">
+              <div class="type-meta">h1 · 2.5rem · 700</div>
+              <div class="type-example"><h1 class="mb-0">Heading level 1</h1></div>
+            </div>
+            <div class="type-specimen">
+              <div class="type-meta">h2 · 2rem · 700</div>
+              <div class="type-example"><h2 class="mb-0">Heading level 2</h2></div>
+            </div>
+            <div class="type-specimen">
+              <div class="type-meta">h3 · 1.75rem · 700</div>
+              <div class="type-example"><h3 class="mb-0">Heading level 3</h3></div>
+            </div>
+            <div class="type-specimen">
+              <div class="type-meta">h4 · 1.5rem · 700</div>
+              <div class="type-example"><h4 class="mb-0">Heading level 4</h4></div>
+            </div>
+            <div class="type-specimen">
+              <div class="type-meta">h5 · 1.25rem · 700</div>
+              <div class="type-example"><h5 class="mb-0">Heading level 5</h5></div>
+            </div>
+            <div class="type-specimen">
+              <div class="type-meta">h6 · 1rem · 700</div>
+              <div class="type-example"><h6 class="mb-0">Heading level 6</h6></div>
+            </div>
+          </div>
+
+          <pre class="mt-4"><code>&lt;h1&gt;Page title&lt;/h1&gt;
+&lt;h2&gt;Section heading&lt;/h2&gt;
+&lt;h3&gt;Sub-section heading&lt;/h3&gt;
+
+&lt;!-- Visual style without semantic element: --&gt;
+&lt;p class="h2"&gt;Looks like h2, is a paragraph&lt;/p&gt;</code></pre>
+        </section>
+
+        <!-- Display headings -->
+        <section class="section-anchor mt-5" id="display">
+          <h2>Display headings</h2>
+          <p>Display headings are larger, lighter treatment for hero sections and landing pages. They use Source Serif 4 and scale fluidly with <code>clamp()</code>.</p>
+
+          <div class="mt-4">
+            <div class="type-specimen">
+              <div class="type-meta">display-1</div>
+              <div class="type-example"><span class="display-1">Display 1</span></div>
+            </div>
+            <div class="type-specimen">
+              <div class="type-meta">display-2</div>
+              <div class="type-example"><span class="display-2">Display 2</span></div>
+            </div>
+            <div class="type-specimen">
+              <div class="type-meta">display-3</div>
+              <div class="type-example"><span class="display-3">Display 3</span></div>
+            </div>
+            <div class="type-specimen">
+              <div class="type-meta">display-4</div>
+              <div class="type-example"><span class="display-4">Display 4</span></div>
+            </div>
+            <div class="type-specimen">
+              <div class="type-meta">display-5</div>
+              <div class="type-example"><span class="display-5">Display 5</span></div>
+            </div>
+            <div class="type-specimen">
+              <div class="type-meta">display-6</div>
+              <div class="type-example"><span class="display-6">Display 6</span></div>
+            </div>
+          </div>
+
+          <pre class="mt-4"><code>&lt;h1 class="display-1"&gt;Hero heading&lt;/h1&gt;</code></pre>
+        </section>
+
+        <!-- Body text -->
+        <section class="section-anchor mt-5" id="body">
+          <h2>Body text</h2>
+
+          <div class="mt-4">
+            <div class="type-specimen">
+              <div class="type-meta">.lead · 1.125rem</div>
+              <div class="type-example"><p class="lead mb-0">Lead paragraph — used for introductory text immediately following a heading.</p></div>
+            </div>
+            <div class="type-specimen">
+              <div class="type-meta">body · 1rem · lh 1.6</div>
+              <div class="type-example"><p class="mb-0">Body text — the default font size for all paragraph content. Line height is 1.6 for comfortable reading.</p></div>
+            </div>
+            <div class="type-specimen">
+              <div class="type-meta">.text-secondary</div>
+              <div class="type-example"><p class="text-secondary mb-0">Secondary text — supporting information, metadata, helper text.</p></div>
+            </div>
+            <div class="type-specimen">
+              <div class="type-meta">small / .small · 0.875rem</div>
+              <div class="type-example"><small>Small text — captions, footnotes, timestamps.</small></div>
+            </div>
+            <div class="type-specimen">
+              <div class="type-meta">.text-muted</div>
+              <div class="type-example"><p class="text-muted mb-0">Muted text — use for truly secondary information. Ensure sufficient contrast (avoid on non-white backgrounds).</p></div>
+            </div>
+          </div>
+
+          <pre class="mt-4"><code>&lt;p class="lead"&gt;Introductory paragraph.&lt;/p&gt;
+&lt;p&gt;Body text paragraph.&lt;/p&gt;
+&lt;p class="text-secondary"&gt;Supporting information.&lt;/p&gt;
+&lt;small&gt;Caption or footnote.&lt;/small&gt;</code></pre>
+        </section>
+
+        <!-- Font weights -->
+        <section class="section-anchor mt-5" id="weights">
+          <h2>Font weights</h2>
+          <div class="mt-3">
+            <div class="type-specimen">
+              <div class="type-meta">.fw-light · 300</div>
+              <div class="type-example"><span class="fw-light" style="font-size:1.25rem">Light — use sparingly</span></div>
+            </div>
+            <div class="type-specimen">
+              <div class="type-meta">.fw-normal · 400</div>
+              <div class="type-example"><span class="fw-normal" style="font-size:1.25rem">Normal — body text default</span></div>
+            </div>
+            <div class="type-specimen">
+              <div class="type-meta">.fw-semibold · 600</div>
+              <div class="type-example"><span class="fw-semibold" style="font-size:1.25rem">Semibold — UI labels, buttons</span></div>
+            </div>
+            <div class="type-specimen">
+              <div class="type-meta">.fw-bold · 700</div>
+              <div class="type-example"><span class="fw-bold" style="font-size:1.25rem">Bold — headings, emphasis</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Text utilities -->
+        <section class="section-anchor mt-5" id="utilities">
+          <h2>Text utilities</h2>
+          <table class="table table-bordered">
+            <thead class="table-light">
+              <tr><th>Class</th><th>Result</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>.text-start</code></td><td>Left-aligned text</td></tr>
+              <tr><td><code>.text-center</code></td><td>Centre-aligned text</td></tr>
+              <tr><td><code>.text-end</code></td><td>Right-aligned text</td></tr>
+              <tr><td><code>.text-uppercase</code></td><td>UPPERCASE TEXT</td></tr>
+              <tr><td><code>.text-capitalize</code></td><td>Capitalised Text</td></tr>
+              <tr><td><code>.text-nowrap</code></td><td>Prevent text wrapping</td></tr>
+              <tr><td><code>.text-truncate</code></td><td>Truncate with ellipsis (requires fixed width)</td></tr>
+              <tr><td><code>.text-primary</code></td><td><span class="text-primary">Violet text (#440099)</span></td></tr>
+              <tr><td><code>.text-success</code></td><td><span class="text-success">Success text</span></td></tr>
+              <tr><td><code>.text-danger</code></td><td><span class="text-danger">Danger text</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Code -->
+        <section class="section-anchor mt-5" id="code">
+          <h2>Code</h2>
+          <p>Inline <code>code</code> appears in a monospace font with a subtle violet tint. Code blocks use a light grey background.</p>
+          <pre><code>// Code block example
+function greet(name) {
+  return `Hello, ${name}`
+}</code></pre>
+        </section>
+
+        <!-- Font licensing -->
+        <section class="section-anchor mt-5" id="licensing">
+          <h2>Font licensing</h2>
+          <div class="alert alert-success" role="note">
+            <strong>Both fonts are free to use.</strong> Source Sans 3 and Source Serif 4 are published under the <a href="https://openfontlicense.org/" target="_blank" rel="noopener">SIL Open Font License (OFL) 1.1</a>. You may use, embed, and distribute them in web applications without licensing fees.
+          </div>
+          <ul>
+            <li><strong>Do not</strong> redistribute the font files themselves as standalone commercial products — that is the only OFL restriction.</li>
+            <li>Serving them via Google Fonts or Fontsource is fully compliant.</li>
+            <li>Self-hosting the font files in your app is permitted.</li>
+          </ul>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container">
+      <p class="mb-0 small">University of Sheffield Design System &mdash; v1.0.0</p>
+    </div>
+  </footer>
+
+  <script src="../dist/v1.0.0/app.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+// =============================================================
+// University of Sheffield Design System — CSS Custom Properties
+//
+// Outputs :root CSS variables so consuming apps can reference
+// UoS design tokens directly in their own CSS without Sass.
+//
+// Usage:
+//   color: var(--uos-brand-violet);
+//   font-family: var(--uos-font-sans);
+// =============================================================
+
+:root {
+  // ── Brand palette ─────────────────────────────────────────
+  --uos-brand-violet:    #{$uos-brand-violet};   /* #440099 */
+  --uos-dark-violet:     #{$uos-dark-violet};    /* #24125E */
+  --uos-electric-violet: #{$uos-electric-violet};/* #7000FF */
+  --uos-powder-violet:   #{$uos-powder-violet};  /* #A78CFA */
+  --uos-pale-violet:     #{$uos-pale-violet};    /* #C6BBFF */
+
+  // ── Preferred digital neutrals ────────────────────────────
+  --uos-wave-white:     #{$uos-wave-white};     /* #F8F8F9 */
+  --uos-midnight-black: #{$uos-midnight-black}; /* #131E29 */
+
+  // ── Wider colour palette ──────────────────────────────────
+  --uos-coral:        #{$uos-coral};       /* #E7004C */
+  --uos-purple:       #{$uos-purple};      /* #981F92 */
+  --uos-teal:         #{$uos-teal};        /* #005A8F */
+  --uos-peak-green:   #{$uos-peak-green};  /* #005750 */
+  --uos-flamingo:     #{$uos-flamingo};    /* #FF6371 */
+  --uos-pink:         #{$uos-pink};        /* #FF79E1 */
+  --uos-aqua:         #{$uos-aqua};        /* #00BBCC */
+  --uos-spearmint:    #{$uos-spearmint};   /* #3BD4AE */
+  --uos-peach:        #{$uos-peach};       /* #FF9664 */
+  --uos-lavender:     #{$uos-lavender};    /* #DAA8E2 */
+  --uos-powder-blue:  #{$uos-powder-blue}; /* #9ADBE8 */
+  --uos-pastel-green: #{$uos-pastel-green};/* #A1DED2 */
+
+  // ── Greyscale utilities ───────────────────────────────────
+  --uos-grey-100: #{$uos-grey-100}; /* #F5F5F5 */
+  --uos-grey-200: #{$uos-grey-200}; /* #E8E8E8 */
+  --uos-grey-500: #{$uos-grey-500}; /* #9B9B9B */
+  --uos-grey-700: #{$uos-grey-700}; /* #555555 */
+
+  // ── Typography ────────────────────────────────────────────
+  --uos-font-sans:  #{$uos-font-family-sans};
+  --uos-font-serif: #{$uos-font-family-serif};
+  --uos-font-mono:  #{$uos-font-family-mono};
+}

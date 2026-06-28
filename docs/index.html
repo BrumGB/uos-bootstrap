@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Getting Started — UoS Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../dist/v1.0.0/app.min.css">
+  <style>
+    /* Docs-specific styles — not part of the design system */
+    .docs-sidebar { position: sticky; top: 1.5rem; }
+    .docs-nav .nav-link { color: #555; padding: .3rem .75rem; font-size: .9rem; }
+    .docs-nav .nav-link:hover, .docs-nav .nav-link.active { color: #440099; }
+    .docs-nav .nav-heading { font-size: .75rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .08em; color: #9b9b9b; padding: .5rem .75rem 0; }
+    pre { background: #f5f5f5; border: 1px solid #e8e8e8; border-radius: .25rem;
+      padding: 1rem; font-size: .875rem; overflow-x: auto; }
+    .do-dont { border-left: 4px solid; border-radius: .25rem; padding: .75rem 1rem; }
+    .do-dont.do { border-color: #1D6F42; background: #f0faf4; }
+    .do-dont.dont { border-color: #C62828; background: #fff5f5; }
+    .section-anchor { padding-top: 4.5rem; margin-top: -3rem; }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">UoS Design System</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Getting Started</a></li>
+          <li class="nav-item"><a class="nav-link" href="colors.html">Colours</a></li>
+          <li class="nav-item"><a class="nav-link" href="typography.html">Typography</a></li>
+          <li class="nav-item"><a class="nav-link" href="components.html">Components</a></li>
+          <li class="nav-item"><a class="nav-link" href="layout.html">Layout</a></li>
+          <li class="nav-item"><a class="nav-link" href="accessibility.html">Accessibility</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Sidebar -->
+      <nav class="col-lg-2 d-none d-lg-block border-end py-4 docs-sidebar" aria-label="Page sections">
+        <ul class="nav flex-column docs-nav">
+          <li class="docs-nav-heading">On this page</li>
+          <li><a class="nav-link" href="#quick-start">Quick start</a></li>
+          <li><a class="nav-link" href="#include-css">Include CSS</a></li>
+          <li><a class="nav-link" href="#include-js">Include JS</a></li>
+          <li><a class="nav-link" href="#approved-patterns">Approved patterns</a></li>
+          <li><a class="nav-link" href="#versioning">Versioning</a></li>
+          <li><a class="nav-link" href="#deployment">Deployment</a></li>
+          <li><a class="nav-link" href="#contributing">Contributing</a></li>
+        </ul>
+      </nav>
+
+      <!-- Main content -->
+      <main id="main-content" class="col-lg-8 py-5 px-4 px-lg-5">
+
+        <div class="mb-5">
+          <h1 class="display-5">University of Sheffield<br>Design System</h1>
+          <p class="lead">A Bootstrap 5 theme compiled with the University of Sheffield's brand identity. Include one CSS file and use standard Bootstrap classes.</p>
+          <p class="text-secondary">Version 1.0.0 &mdash; Bootstrap 5.3</p>
+        </div>
+
+        <!-- Quick start -->
+        <section class="section-anchor" id="quick-start">
+          <h2>Quick start</h2>
+          <p>Add the UoS fonts and the design system CSS to the <code>&lt;head&gt;</code> of every page.</p>
+        </section>
+
+        <!-- Include CSS -->
+        <section class="section-anchor" id="include-css">
+          <h3>1. Include the CSS</h3>
+          <p>This single file includes Bootstrap and the full UoS theme. No separate Bootstrap CSS is needed.</p>
+          <pre><code>&lt;!-- UoS fonts (Google Fonts) --&gt;
+&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;700&amp;display=swap" rel="stylesheet"&gt;
+
+&lt;!-- UoS Design System --&gt;
+&lt;link rel="stylesheet" href="https://your-cdn.example.com/design-system/v1.0.0/app.min.css"&gt;</code></pre>
+          <div class="do-dont do mt-3">
+            <strong>Do:</strong> add a <code>rel="preconnect"</code> for <code>fonts.googleapis.com</code> and <code>fonts.gstatic.com</code> to improve font load performance.
+          </div>
+          <div class="do-dont dont mt-2">
+            <strong>Don&rsquo;t:</strong> also include Bootstrap&rsquo;s own CSS — it is already bundled in <code>app.min.css</code>.
+          </div>
+        </section>
+
+        <!-- Include JS -->
+        <section class="section-anchor" id="include-js">
+          <h3>2. Optionally include the JS</h3>
+          <p>Only required if you use interactive Bootstrap components (modals, dropdowns, tooltips, accordions, etc.). Place before the closing <code>&lt;/body&gt;</code> tag.</p>
+          <pre><code>&lt;script src="https://your-cdn.example.com/design-system/v1.0.0/app.bundle.min.js"&gt;&lt;/script&gt;</code></pre>
+          <div class="do-dont do mt-3">
+            <strong>Do:</strong> initialise tooltips and popovers explicitly — they are opt-in:
+          </div>
+          <pre class="mt-2"><code>// Initialise all tooltips on the page
+document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el =&gt; {
+  new bootstrap.Tooltip(el)
+})</code></pre>
+          <div class="do-dont dont mt-2">
+            <strong>Don&rsquo;t:</strong> also include <code>bootstrap.bundle.min.js</code> from a CDN — it would double-load Bootstrap and cause conflicts.
+          </div>
+        </section>
+
+        <!-- Minimal page template -->
+        <section class="section-anchor" id="page-template">
+          <h3>Minimal page template</h3>
+          <pre><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;My App — University of Sheffield&lt;/title&gt;
+  &lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+  &lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+  &lt;link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;700&amp;display=swap" rel="stylesheet"&gt;
+  &lt;link rel="stylesheet" href="https://your-cdn.example.com/design-system/v1.0.0/app.min.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;a href="#main" class="skip-link"&gt;Skip to main content&lt;/a&gt;
+
+  &lt;nav class="navbar navbar-expand-lg navbar-dark bg-primary"&gt;
+    &lt;div class="container"&gt;
+      &lt;a class="navbar-brand" href="/"&gt;My App&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/nav&gt;
+
+  &lt;main id="main" class="container py-4"&gt;
+    &lt;h1&gt;Page title&lt;/h1&gt;
+    &lt;p&gt;Content goes here.&lt;/p&gt;
+  &lt;/main&gt;
+
+  &lt;!-- Optional JS --&gt;
+  &lt;script src="https://your-cdn.example.com/design-system/v1.0.0/app.bundle.min.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </section>
+
+        <!-- Approved patterns -->
+        <section class="section-anchor" id="approved-patterns">
+          <h2>Approved Bootstrap patterns</h2>
+          <p>These Bootstrap classes are approved for use across University of Sheffield web apps. Using the approved patterns ensures visual consistency and prevents teams from diverging significantly.</p>
+
+          <h4 class="mt-4">Layout</h4>
+          <table class="table table-bordered table-sm">
+            <thead class="table-light">
+              <tr><th>Class</th><th>Use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>.container</code></td><td>Default fixed-width centred content area</td></tr>
+              <tr><td><code>.container-fluid</code></td><td>Full-width layouts (dashboards)</td></tr>
+              <tr><td><code>.row</code> / <code>.col-*</code></td><td>12-column responsive grid</td></tr>
+              <tr><td><code>.d-flex</code>, <code>.gap-*</code></td><td>Flexbox utilities</td></tr>
+              <tr><td><code>.py-*</code>, <code>.px-*</code>, <code>.mt-*</code>, <code>.mb-*</code></td><td>Spacing utilities (1–5 scale)</td></tr>
+            </tbody>
+          </table>
+
+          <h4 class="mt-4">Navigation</h4>
+          <table class="table table-bordered table-sm">
+            <thead class="table-light">
+              <tr><th>Pattern</th><th>Approved usage</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>.navbar.navbar-dark.bg-primary</code></td><td>Main application header — UoS violet navbar</td></tr>
+              <tr><td><code>.navbar.navbar-light.bg-white.border-bottom</code></td><td>Secondary navigation — white with border</td></tr>
+              <tr><td><code>.breadcrumb</code></td><td>Wayfinding in deep page hierarchies</td></tr>
+              <tr><td><code>.nav.nav-tabs</code>, <code>.nav.nav-pills</code></td><td>In-page tabbed navigation</td></tr>
+            </tbody>
+          </table>
+
+          <h4 class="mt-4">Buttons</h4>
+          <table class="table table-bordered table-sm">
+            <thead class="table-light">
+              <tr><th>Class</th><th>Use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>.btn.btn-primary</code></td><td>Primary action — one per view</td></tr>
+              <tr><td><code>.btn.btn-secondary</code></td><td>Secondary action</td></tr>
+              <tr><td><code>.btn.btn-outline-primary</code></td><td>Low-emphasis action</td></tr>
+              <tr><td><code>.btn.btn-danger</code></td><td>Destructive action</td></tr>
+              <tr><td><code>.btn.btn-link</code></td><td>Tertiary / inline action</td></tr>
+            </tbody>
+          </table>
+
+          <h4 class="mt-4">Feedback &amp; status</h4>
+          <table class="table table-bordered table-sm">
+            <thead class="table-light">
+              <tr><th>Class</th><th>Use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>.alert.alert-success</code></td><td>Confirmation / success message</td></tr>
+              <tr><td><code>.alert.alert-danger</code></td><td>Error message</td></tr>
+              <tr><td><code>.alert.alert-warning</code></td><td>Warning / caution</td></tr>
+              <tr><td><code>.alert.alert-info</code></td><td>Informational message</td></tr>
+              <tr><td><code>.badge.bg-primary</code></td><td>Status labels, counts</td></tr>
+            </tbody>
+          </table>
+
+          <h4 class="mt-4">Content</h4>
+          <table class="table table-bordered table-sm">
+            <thead class="table-light">
+              <tr><th>Class</th><th>Use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>.card</code></td><td>Content grouping, listings</td></tr>
+              <tr><td><code>.accordion</code></td><td>Collapsible FAQs, long content</td></tr>
+              <tr><td><code>.table.table-bordered</code></td><td>Data tables</td></tr>
+              <tr><td><code>.table.table-striped</code></td><td>Long data tables for readability</td></tr>
+              <tr><td><code>.lead</code></td><td>Introductory / summary paragraph</td></tr>
+              <tr><td><code>.text-muted</code> / <code>.text-secondary</code></td><td>Supporting text</td></tr>
+            </tbody>
+          </table>
+
+          <div class="do-dont dont mt-3">
+            <strong>Don&rsquo;t:</strong> use <code>.btn-info</code>, <code>.btn-warning</code>, or <code>.btn-success</code> for primary actions. Reserve these colours for their semantic meaning (status feedback only).
+          </div>
+          <div class="do-dont dont mt-2">
+            <strong>Don&rsquo;t:</strong> use <code>.bg-info</code>, <code>.bg-warning</code>, or <code>.bg-success</code> for decorative backgrounds — they carry meaning for screen reader users.
+          </div>
+        </section>
+
+        <!-- Versioning -->
+        <section class="section-anchor" id="versioning">
+          <h2>Versioning</h2>
+          <p>This design system follows <a href="https://semver.org" target="_blank" rel="noopener">Semantic Versioning</a> (semver):</p>
+          <ul>
+            <li><strong>Patch</strong> (1.0.<em>x</em>) — bug fixes, minor visual tweaks, no class changes</li>
+            <li><strong>Minor</strong> (1.<em>x</em>.0) — new features, new components, backwards-compatible changes</li>
+            <li><strong>Major</strong> (<em>x</em>.0.0) — breaking changes: renamed classes, removed components, updated Bootstrap major version</li>
+          </ul>
+          <h4>Avoiding breaking changes</h4>
+          <ul>
+            <li>Never rename or remove an existing Bootstrap class</li>
+            <li>Never change a colour token value that would fail WCAG contrast</li>
+            <li>Never update to a new Bootstrap major version in a minor release</li>
+            <li>Deprecate with a warning before removing in the next major</li>
+          </ul>
+          <p>Pin consuming apps to a specific version URL (e.g., <code>/v1.0.0/</code>) rather than a <code>latest</code> alias. This prevents unplanned visual changes when the design system is updated.</p>
+        </section>
+
+        <!-- Deployment & CDN -->
+        <section class="section-anchor" id="deployment">
+          <h2>Deployment &amp; CDN hosting</h2>
+          <p>The <code>dist/v1.0.0/</code> folder contains the built assets ready for deployment.</p>
+
+          <h4>Static hosting (recommended)</h4>
+          <p>Copy the <code>dist/v1.0.0/</code> folder to a static hosting service (AWS S3, Azure Blob, GitHub Pages). Set far-future cache headers because the version is in the URL path:</p>
+          <pre><code>Cache-Control: public, max-age=31536000, immutable</code></pre>
+
+          <h4>Cache busting</h4>
+          <p>The version number in the URL path (<code>/v1.0.0/</code>) is the cache key. Bump the version to bust caches — consuming apps update their URL to get the new assets.</p>
+
+          <h4>Building a new version</h4>
+          <pre><code># 1. Update VERSION in vite.config.js
+# 2. Build
+npm run build
+
+# Output: dist/v1.1.0/app.min.css
+#          dist/v1.1.0/app.bundle.min.js</code></pre>
+        </section>
+
+        <!-- Contributing -->
+        <section class="section-anchor" id="contributing">
+          <h2>Contributing &amp; support</h2>
+          <p>To request changes or report issues, contact the team responsible for maintaining this design system.</p>
+          <ul>
+            <li>Follow the brand colour values exactly — verify against <a href="https://brand.sheffield.ac.uk" target="_blank" rel="noopener">brand.sheffield.ac.uk</a></li>
+            <li>Run WCAG contrast checks on any new colour combinations before adding them</li>
+            <li>Test interactive components with a screen reader (NVDA/JAWS on Windows, VoiceOver on macOS)</li>
+            <li>Update the documentation site alongside any code changes</li>
+          </ul>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container">
+      <p class="mb-0 small">University of Sheffield Design System &mdash; v1.0.0</p>
+    </div>
+  </footer>
+
+  <script src="../dist/v1.0.0/app.bundle.min.js"></script>
+</body>
+</html>
