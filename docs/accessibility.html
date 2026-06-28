@@ -29,9 +29,11 @@
       margin: 0 .15rem; background: #440099; }
     .navbar-brand .uos-brand-title { font-family: 'Source Serif Pro', 'Source Serif 4', Georgia, serif;
       font-weight: 700; font-size: 1.3rem; line-height: 1.1; color: #440099; white-space: nowrap; }
-    .navbar .navbar-nav .nav-link { color: #131e29; }
-    .navbar .navbar-nav .nav-link:hover,
-    .navbar .navbar-nav .nav-link.active { color: #440099; }
+    .navbar .navbar-nav .nav-link { color: #131e29; padding-left: .75rem; padding-right: .75rem;
+      border-radius: .375rem; transition: color .15s ease, background-color .15s ease; }
+    .navbar .navbar-nav .nav-link:hover { color: #440099; }
+    .navbar .navbar-nav .nav-link.active,
+    .navbar .navbar-nav .nav-link.active:hover { background-color: #440099; color: #fff; }
   </style>
 </head>
 <body>
