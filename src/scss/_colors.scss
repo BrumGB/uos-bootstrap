@@ -8,6 +8,7 @@
 // ── Lead brand colour ─────────────────────────────────────────
 // Used in the logo and as the common thread across communications.
 $uos-brand-violet:    #440099;
+$uos-violet-hover:    #2D0066; // Darkened brand violet — link & interaction hover (matches web app style guide)
 
 // ── Brand palette ─────────────────────────────────────────────
 // Use alongside brand violet to support and complement it.
@@ -43,6 +44,7 @@ $uos-pastel-green: #A1DED2;
 // Not an official UoS palette — used for borders, dividers, and
 // layout helpers where brand colours are inappropriate.
 $uos-white:    #FFFFFF;
+$uos-app-bg:   #E7E9EA; // App/page background — matches UoS web app style guide (cooler than wave white)
 $uos-grey-100: #F5F5F5;
 $uos-grey-200: #E8E8E8;
 $uos-grey-300: #D0D0D0;

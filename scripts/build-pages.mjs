@@ -11,6 +11,7 @@
 
 import {
   cpSync,
+  existsSync,
   mkdirSync,
   readdirSync,
   readFileSync,
@@ -48,6 +49,15 @@ for (const file of readdirSync(DOCS_SRC).filter(f => f.endsWith('.html'))) {
   const html = readFileSync(join(DOCS_SRC, file), 'utf8')
   writeFileSync(join(SITE, file), html.replaceAll(ASSET_PATH_RE, REPLACEMENT))
   console.log(`  docs/${file}`)
+}
+
+// ── Copy docs static assets (logo, etc.) → _site/assets ───────
+// Docs reference these with a relative `assets/` path that works
+// both locally and once deployed, so the folder name is preserved.
+const DOCS_ASSETS = join(DOCS_SRC, 'assets')
+if (existsSync(DOCS_ASSETS)) {
+  cpSync(DOCS_ASSETS, join(SITE, 'assets'), { recursive: true })
+  console.log('  docs/assets/ → assets/')
 }
 
 // ── Done ──────────────────────────────────────────────────────

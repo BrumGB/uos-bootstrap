@@ -12,6 +12,7 @@
 :root {
   // ── Brand palette ─────────────────────────────────────────
   --uos-brand-violet:    #{$uos-brand-violet};   /* #440099 */
+  --uos-violet-hover:    #{$uos-violet-hover};   /* #2D0066 */
   --uos-dark-violet:     #{$uos-dark-violet};    /* #24125E */
   --uos-electric-violet: #{$uos-electric-violet};/* #7000FF */
   --uos-powder-violet:   #{$uos-powder-violet};  /* #A78CFA */
@@ -36,6 +37,7 @@
   --uos-pastel-green: #{$uos-pastel-green};/* #A1DED2 */
 
   // ── Greyscale utilities ───────────────────────────────────
+  --uos-app-bg:   #{$uos-app-bg};   /* #E7E9EA — page background */
   --uos-grey-100: #{$uos-grey-100}; /* #F5F5F5 */
   --uos-grey-200: #{$uos-grey-200}; /* #E8E8E8 */
   --uos-grey-500: #{$uos-grey-500}; /* #9B9B9B */

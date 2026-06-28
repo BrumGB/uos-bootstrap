@@ -26,7 +26,7 @@ $dark:      $uos-midnight-black; // #131E29 — dark backgrounds, footers
 // ── Body ──────────────────────────────────────────────────────
 // Wave white reduces eye strain on digital screens vs pure white.
 $body-color:            $uos-midnight-black; // #131E29 — body text
-$body-bg:               $uos-wave-white;     // #F8F8F9 — page background
+$body-bg:               $uos-app-bg;         // #E7E9EA — page background (style-guide grey)
 $body-secondary-color:  $uos-grey-700;       // #555555 — secondary text
 $body-tertiary-color:   $uos-grey-500;       // #9B9B9B — placeholder / muted
 $body-tertiary-bg:      $uos-grey-100;       // #F5F5F5 — subtle background
@@ -34,13 +34,15 @@ $body-tertiary-bg:      $uos-grey-100;       // #F5F5F5 — subtle background
 // ── Links ─────────────────────────────────────────────────────
 // Brand Violet on wave white: 8.5:1 (AAA)
 $link-color:          $uos-brand-violet;
-$link-hover-color:    $uos-dark-violet;
+$link-hover-color:    $uos-violet-hover;   // #2D0066 — matches style-guide link hover
 $link-decoration:     underline;
 
 // ── Typography ────────────────────────────────────────────────
 $font-family-sans-serif: $uos-font-family-sans;
 $font-family-monospace:  $uos-font-family-mono;
-$headings-font-family:   $uos-font-family-serif;
+// Style guide uses the sans family for headings (h1 heavier at 900,
+// see main.scss); the serif family is reserved for the header title.
+$headings-font-family:   $uos-font-family-sans;
 $headings-font-weight:   700;
 $headings-line-height:   1.2;
 $headings-color:         $uos-midnight-black;
@@ -66,8 +68,8 @@ $h4-font-size: 1.5rem;
 $h5-font-size: 1.25rem;
 $h6-font-size: 1rem;
 
-$display-font-family: $uos-font-family-serif;
-$display-font-weight: 700;
+$display-font-family: $uos-font-family-sans;
+$display-font-weight: 900;
 $display-line-height: 1.1;
 
 $lead-font-size:   1.125rem;

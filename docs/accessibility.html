@@ -6,7 +6,7 @@
   <title>Accessibility — UoS Design System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;700;900&family=Source+Serif+Pro:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../dist/v1.0.0/app.min.css">
   <style>
     .docs-sidebar { position: sticky; top: 1.5rem; }
@@ -21,13 +21,29 @@
     .do-dont.dont { border-color: #C62828; background: #fff5f5; }
     .section-anchor { padding-top: 4.5rem; margin-top: -3rem; }
   </style>
+  <style>
+    /* UoS web app style-guide branding — header logo + title */
+    .navbar.bg-white { box-shadow: inset 0 -1px 0 rgba(19, 30, 41, .08); }
+    .navbar-brand .uos-brand-logo { height: 42px; width: auto; display: block; }
+    .navbar-brand .uos-brand-divider { align-self: stretch; width: 2px; min-height: 2.4rem;
+      margin: 0 .15rem; background: #440099; }
+    .navbar-brand .uos-brand-title { font-family: 'Source Serif Pro', 'Source Serif 4', Georgia, serif;
+      font-weight: 700; font-size: 1.3rem; line-height: 1.1; color: #440099; white-space: nowrap; }
+    .navbar .navbar-nav .nav-link { color: #131e29; }
+    .navbar .navbar-nav .nav-link:hover,
+    .navbar .navbar-nav .nav-link.active { color: #440099; }
+  </style>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
     <div class="container">
-      <a class="navbar-brand fw-bold" href="index.html">UoS Design System</a>
+      <a class="navbar-brand d-flex align-items-center gap-2 py-0" href="index.html">
+        <img src="assets/uos-logo.svg" alt="University of Sheffield" class="uos-brand-logo">
+        <span class="uos-brand-divider" aria-hidden="true"></span>
+        <span class="uos-brand-title">UoS Design System</span>
+      </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
